@@ -7,14 +7,10 @@ interface Props {
 }
 
 const { command, name, track, trackLabel } = Astro.props;
-// Wrap only between words and after path separators, so a wrapped command never looks like it contains a line break mid-token.
-const words = command.split(' ').map((w) => w.split(/(?<=\/)(?!\/)/));
 ---
 
 <div class="install">
-  <code data-scroll-region={`Install command for ${name}`}
-    >{words.map((parts, i) => <>{i > 0 && ' '}{parts.map((p, j) => <>{j > 0 && <wbr />}<span>{p}</span></>)}</>)}</code
-  >
+  <code data-scroll-region={`Install command for ${name}`}>{command}</code>
   <button type="button" class="copy" data-install-copy={command} data-name={name} data-track={track} data-track-label={trackLabel}>
     <span class="copy-label">Copy</span><span class="visually-hidden"> install command for {name}</span>
   </button>
@@ -34,9 +30,6 @@ const words = command.split(' ').map((w) => w.split(/(?<=\/)(?!\/)/));
     min-width: 0;
     padding: 0.55rem 0.75rem;
     overflow-x: auto;
-  }
-
-  .install code span {
     white-space: nowrap;
   }
 
