@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Developer Agent Experience</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- The claim -->
+  <section class="scene" id="sClaim" style="--x:960px">
+    <div class="cam">
+      <div class="L h1" style="top:270px" data-split>
+        <span class="line">Every coding</span>
+        <span class="line">agent best</span>
+        <span class="line">practice is a</span>
+        <span class="line"><span id="guess" style="display:inline-block">guess</span></span>
+      </div>
+      <div class="mR h1" style="top:502px">
+        <div class="in">
+          <span class="line">until you</span>
+          <span class="line"><span class="hl"><span class="hlbg"></span>measure it.</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The shift -->
+  <section class="scene" id="sShift" style="--x:730px">
+    <div class="cam">
+      <div class="R" style="top:330px">
+        <div class="lab" data-split>Your audience now includes</div>
+        <div class="h1 big" style="font-size:168px;margin-top:22px;line-height:.98" data-split>
+          <span class="line">AI coding</span>
+          <span class="line">agents.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The symptom -->
+  <section class="scene dark" id="sSymptom" style="--x:730px">
+    <div class="cam">
+      <div class="L lab" style="top:262px;height:40px;width:600px">
+        <span id="saw" style="position:absolute;right:0;white-space:nowrap">What the developer saw</span>
+        <span id="got" style="position:absolute;right:0;white-space:nowrap">What they got</span>
+      </div>
+      <div class="term" id="term" style="left:786px;top:230px;width:1050px;height:440px">
+        <div class="bar">agent session</div>
+        <div class="bd">
+          <div class="ln"><span class="ink2">› </span><span id="tType"></span><span class="caret" id="caret"></span></div>
+          <div class="ln tl" style="margin-top:18px"><span class="ink2">● </span>Scaffolding the project</div>
+          <div class="ln tl"><span class="ok">✓ </span>Build passed</div>
+          <div class="ln tl"><span class="ok">✓ </span>Done. Your web part is ready.</div>
+        </div>
+      </div>
+      <div class="term" id="pkg" style="left:830px;top:440px;width:960px;height:280px">
+        <div class="bar">package.json</div>
+        <div class="bd" style="font-size:38px">
+          <div class="ln">"@microsoft/sp-core-library":</div>
+          <div class="ln">  <span class="hl" id="verHl"><span class="hlbg"></span><span id="ver">"1.11.0"</span></span></div>
+        </div>
+      </div>
+      <div class="stamp" id="stamp1" style="left:1380px;top:610px;font-size:48px;color:var(--hi);background:#0f1215">July 2020</div>
+    </div>
+    <div class="L h3" style="top:800px" id="symCap" data-split>Six years out of date.</div>
+  </section>
+
+  <!-- The stakes -->
+  <section class="scene" id="sStakes" style="--x:960px">
+    <div class="cam">
+      <div class="L h1" style="top:330px;font-size:104px" data-split>
+        <span class="line">Developers judge</span>
+        <span class="line">your technology</span>
+      </div>
+      <div class="R h1" style="top:330px;font-size:104px" data-split>
+        <span class="line">by what</span>
+        <span class="line"><span class="hl" id="stakeHl"><span class="hlbg"></span>their agent</span></span>
+        <span class="line">builds with it.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call it -->
+  <section class="scene" id="sCall" style="--x:960px">
+    <div class="cam" id="callCam">
+      <div class="mL h2" style="top:92px;font-size:76px"><div class="in">Does it hurt</div></div>
+      <div class="mR h2" style="top:92px;font-size:76px"><div class="in">or help?</div></div>
+      <div class="axis" id="axD" style="right:calc(1920px - var(--x) + 40px)">← Drag</div>
+      <div class="axis" id="axL" style="left:calc(var(--x) + 40px)">Lift →</div>
+
+      <div class="card" id="c1"><div class="lab">CLI input</div><div class="claim">Let agents pass your CLI arguments as one JSON payload.</div><div class="tag">Drag</div></div>
+      <div class="figblock L" id="f1"><div class="fig" data-fig="4–11×">4–11×</div><div class="fnote">the cost per task.<br>Correctness never went up.</div></div>
+      <div class="vbar drag" id="b1" style="width:640px"></div>
+
+      <div class="card" id="c2"><div class="lab">Model</div><div class="claim">Use the smartest model available.</div><div class="tag exp"><span>Expensive</span><span>lift</span></div></div>
+      <div class="figblock R" id="f2"><div class="fig" data-fig="+1 point">+1 point</div><div class="fnote">at 5.6× the cost per run.</div></div>
+      <div class="vbar exp" id="b2" style="width:640px"></div>
+    </div>
+  </section>
+
+  <!-- DevAX -->
+  <section class="scene" id="sDevax" style="--x:800px">
+    <div class="cam">
+      <div class="mL h1" style="top:220px"><div class="in">Developer</div></div>
+      <div class="mR h1" style="top:220px"><div class="in">Agent Experience</div></div>
+      <div class="L sub" style="top:370px" id="dxTag">DevAX</div>
+      <div class="R h2" style="top:440px;font-size:80px;line-height:1.2" id="dxVals">
+        <span class="line">Find what works.</span>
+        <span class="line">Fix what doesn’t.</span>
+        <span class="line"><span class="hl" id="dxHl"><span class="hlbg"></span>Measure the impact.</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- The proof -->
+  <section class="scene dark" id="sProof" style="--x:730px">
+    <div class="cam">
+      <div class="L" style="top:220px" id="pfHead">
+        <div class="lab" data-split>Worked example</div>
+        <div class="h2" style="margin-top:22px;font-size:92px" data-split><span class="line">One SPFx</span><span class="line">upgrade.</span></div>
+      </div>
+      <div class="L" style="top:220px" id="pfSay">
+        <div class="h2" style="font-size:84px" data-split><span class="line">No new</span><span class="line">extension.</span></div>
+        <div class="body" style="margin-top:32px" data-split><span class="line">We fixed the docs</span><span class="line">the agent already reads.</span></div>
+      </div>
+      <div class="R" style="top:170px">
+        <div class="lab" style="height:34px;position:relative"><span id="pfW1" style="position:absolute;white-space:nowrap">Before</span><span id="pfW2" style="position:absolute;white-space:nowrap">After fixing the docs</span></div>
+        <div class="fig" id="pfNum" style="font-size:190px;margin-top:10px">30/80</div>
+        <div class="body ink2" style="margin-top:6px;font-size:36px" id="pfLab">configuration checks passed</div>
+      </div>
+      <div class="grid" id="grid" style="left:786px;top:590px"></div>
+    </div>
+  </section>
+
+  <!-- Two ways in -->
+  <section class="scene" id="sWays" style="--x:960px">
+    <div class="cam">
+      <div class="mL h2" style="top:150px;font-size:80px"><div class="in">What do you want</div></div>
+      <div class="mR h2" style="top:150px;font-size:80px"><div class="in">to improve?</div></div>
+      <div class="L" style="top:420px" id="wL">
+        <div class="h2" style="font-size:76px">Your technology</div>
+        <div class="sub" style="margin-top:26px;line-height:1.45">SDK, API, framework,<br>and DevRel teams</div>
+      </div>
+      <div class="R" style="top:420px" id="wR">
+        <div class="h2" style="font-size:76px">Your agent setup</div>
+        <div class="sub" style="margin-top:26px;line-height:1.45">Platform engineering<br>and AI enablement teams</div>
+      </div>
+      <div class="stamp" id="oneM" style="left:var(--x);top:760px;font-size:42px;background:var(--hi);color:var(--hi-ink);border-color:var(--hi-ink)"><span id="om1">One</span> method</div>
+    </div>
+  </section>
+
+  <!-- The playbook -->
+  <section class="scene yellow" id="sBook" style="--x:640px">
+    <div class="cam">
+      <div class="L lab" style="top:318px" data-split>Start here</div>
+      <div class="R h1" style="top:300px;font-size:116px" data-split><span class="line">The AX Practitioner</span><span class="line">Playbook.</span></div>
+      <div class="R body" style="top:580px" data-split id="pbSub">Read it. Download it.<br>Or ask your coding agent.</div>
+      <div class="R" style="top:760px" id="pbUrl"><span class="urlchip">aka.ms/ax-playbook</span></div>
+    </div>
+  </section>
+
+  <!-- End -->
+  <section class="scene dark" id="sEnd" style="--x:960px">
+    <div class="cam">
+      <div class="mL h1" style="top:330px;font-size:150px"><div class="in">Measure,</div></div>
+      <div class="mR h1" style="top:330px;font-size:150px"><div class="in">don’t guess.</div></div>
+      <div class="L sub" style="top:584px" id="finL">Developer Agent Experience</div>
+      <div class="R" style="top:572px;font-family:var(--mono);font-size:44px;white-space:nowrap" id="finUrl"><span class="hl" id="finHl"><span class="hlbg"></span><span id="finUrlT">aka.ms/agent-experience</span></span></div>
+    </div>
+  </section>
+
+  <div id="lineWrap"><div id="ruler"></div><div id="line"></div></div>
+</div>
+<script src="/reel/node_modules/gsap/dist/gsap.min.js"></script>
+<script src="/reel/node_modules/gsap/dist/CustomEase.min.js"></script>
+<script src="reel.js"></script>
+</body>
+</html>

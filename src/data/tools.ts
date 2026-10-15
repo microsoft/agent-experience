@@ -1,0 +1,71 @@
+import { SKILL_INSTALL, SKILL_URL } from '../lib/playbook';
+
+export type Stage = 'observe' | 'measure' | 'compare' | 'change' | 'learn';
+
+export interface Tool {
+  name: string;
+  stage: Stage;
+  summary: string;
+  url: string;
+  install?: string;
+  installUrl?: string;
+}
+
+export const stages: { id: Stage; name: string; question: string }[] = [
+  { id: 'learn', name: 'Learn', question: 'How do we practice DevAX?' },
+  { id: 'observe', name: 'Observe', question: 'What did the agent actually do?' },
+  { id: 'measure', name: 'Measure', question: 'How often does it get it right, and at what cost?' },
+  { id: 'compare', name: 'Compare', question: 'Lift, drag, or expensive lift?' },
+  { id: 'change', name: 'Change without shipping', question: 'Will this fix work before we publish it?' },
+];
+
+export const tools: Tool[] = [
+  {
+    name: 'AX Practitioner skill',
+    stage: 'learn',
+    summary:
+      'The playbook as an agent skill. Ask it questions, walk through the method, get coached through exercises, or have it review your eval against the checklist.',
+    url: SKILL_URL,
+    install: SKILL_INSTALL,
+  },
+  {
+    name: 'atifact',
+    stage: 'observe',
+    summary:
+      'Converts HAR files and Claude Code, Copilot CLI, Codex CLI, and Vally logs into ATIF trajectories, including subagents.',
+    url: 'https://www.npmjs.com/package/atifact',
+    install: 'npm install -g atifact',
+  },
+  {
+    name: 'ATIF Preview',
+    stage: 'observe',
+    summary:
+      'A VS Code extension that shows a trajectory as a timeline: tool calls, reasoning, tokens and cost, subagents, and which skills were used.',
+    url: 'https://marketplace.visualstudio.com/items?itemName=waldek.atif-visualizer',
+    install: 'code --install-extension waldek.atif-visualizer',
+  },
+  {
+    name: 'Scope',
+    stage: 'measure',
+    summary:
+      'An open-source evaluation platform for agent experience. Scenarios, criteria, agent profiles, and gates, run where your developers work.',
+    url: 'https://github.com/microsoft/scope',
+    installUrl: 'https://microsoft.github.io/scope/',
+  },
+  {
+    name: 'Scope readout preview',
+    stage: 'compare',
+    summary:
+      'A VS Code extension that shows a Scope readout: lift and drag per profile, cost per run, and what to change first, with the trajectories behind each result.',
+    url: 'https://marketplace.visualstudio.com/items?itemName=waldek.scopeviz',
+    install: 'code --install-extension waldek.scopeviz',
+  },
+  {
+    name: 'Dev Proxy',
+    stage: 'change',
+    summary:
+      'Emulates changes to your docs, APIs, and MCP servers so you can measure a fix before you ship it.',
+    url: 'https://devproxy.net/',
+    installUrl: 'https://devproxy.net/',
+  },
+];

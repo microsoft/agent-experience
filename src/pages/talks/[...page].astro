@@ -1,0 +1,61 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { talks } from '../../data/talks';
+
+export function getStaticPaths() {
+  return talks.length > 0 ? [{ params: { page: undefined } }] : [];
+}
+---
+
+<Base title="Talks" description="Talks about Developer Agent Experience (DevAX) by DevRel at Microsoft.">
+  <PageHead label="Talks" title="Talks." />
+  <section class="row">
+    <div class="l"></div>
+    <ul class="r talks measure">
+      {
+        talks.map((t) => (
+          <li>
+            {t.endsOn && new Date(`${t.endsOn}T23:59:59Z`) > new Date() && <p class="label">Upcoming</p>}
+            <h2>{t.url ? <a href={t.url} data-track="talk_open" data-track-label={t.title}>{t.title}</a> : t.title}</h2>
+            <p class="note">
+              {t.speakers}
+              {t.event && `, ${t.event}`}
+              {t.date && `, ${t.date}`}
+            </p>
+            {t.summary && <p>{t.summary}</p>}
+            <p class="links">
+              {t.videoUrl && <a href={t.videoUrl}>Watch</a>}
+              {t.slidesUrl && <a href={t.slidesUrl}>Slides</a>}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .talks {
+    list-style: none;
+    padding-block: 0 3rem;
+    padding-right: 0;
+  }
+
+  .talks li + li {
+    margin-top: 2.5rem;
+  }
+
+  .talks li > * + * {
+    margin-top: 0.5rem;
+  }
+
+  h2 {
+    font-size: 1.4rem;
+  }
+
+  .links {
+    display: flex;
+    gap: 1.25rem;
+  }
+</style>

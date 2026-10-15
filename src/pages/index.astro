@@ -1,0 +1,689 @@
+---
+import Base from '../layouts/Base.astro';
+import CallIt from '../components/CallIt.astro';
+import { url } from '../lib/url';
+import InstallCommand from '../components/InstallCommand.astro';
+import { chapters, PDF_URL, SKILL_INSTALL, SKILL_URL } from '../lib/playbook';
+import { stages, tools } from '../data/tools';
+import { articles, curated } from '../lib/articles';
+
+const blog = (slug: string) => `https://developer.microsoft.com/blog/${slug}/`;
+const toc = chapters();
+const featuredQuestions = (await curated()).filter((q) => ['extension', 'deprecated', 'model'].includes(q.id));
+const articleCount = (await articles()).length;
+---
+
+<Base>
+  <section class="hero section" aria-labelledby="hero-title">
+    <h1 id="hero-title" class="row hero-title">
+      <span class="l">Every coding agent best practice is a guess</span>
+      <span class="r">until you measure it.</span>
+    </h1>
+    <div class="row hero-body">
+      <div class="l"></div>
+      <div class="r">
+        <p class="lede measure">
+          <strong>Developer Agent Experience (DevAX)</strong> helps you understand, measure, and improve how AI coding
+          agents work with your technology when developers ask them to build with it. Find what works, fix what doesn't,
+          and measure the impact on outcome quality and task cost.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href={url('/playbook/')} data-track="playbook_open" data-track-label="hero"
+            >Read the Playbook</a
+          >
+          <a class="btn" href={PDF_URL} data-track="playbook_pdf" data-track-label="hero">Download the PDF</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CallIt />
+
+  <section class="section" aria-labelledby="improve-title">
+    <div class="row">
+      <div class="l"><p class="label">Two ways in</p></div>
+      <div class="r">
+        <h2 id="improve-title" class="hang">What do you want to improve?</h2>
+      </div>
+    </div>
+    <div class="pairs paths">
+      <div class="row pair path">
+        <h3 class="l q-title">Your technology</h3>
+        <div class="r measure">
+          <p class="path-lead">Make your SDKs, APIs, and frameworks work better with AI coding agents.</p>
+          <p>Discover where agents struggle, identify opportunities for improvement, and measure whether your changes help.</p>
+          <ul class="inline-list">
+            <li>
+              <a href={url('/playbook/common-failure-patterns/')} data-track="path_open" data-track-label="technology"
+                >Common failure patterns</a
+              >
+            </li>
+            <li>
+              <a href={url('/articles/#extension')} data-track="path_open" data-track-label="technology-research"
+                >Is our skill or MCP server actually working?</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="row pair path">
+        <h3 class="l q-title">Your agent setup</h3>
+        <div class="r measure">
+          <p class="path-lead">Help your developers get better results from AI coding agents without spending more than you need to.</p>
+          <p>
+            Compare models, skills, and configurations on representative work to find the best balance of outcome quality
+            and task cost.
+          </p>
+          <ul class="inline-list">
+            <li>
+              <a href={url('/playbook/choosing-agent-profiles/')} data-track="path_open" data-track-label="setup"
+                >Choosing agent profiles</a
+              >
+            </li>
+            <li>
+              <a href={url('/articles/#model')} data-track="path_open" data-track-label="setup-research"
+                >Which model should our developers use?</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="case-title">
+    <div class="row">
+      <div class="l"><p class="label">Worked example</p></div>
+      <div class="r">
+        <h2 id="case-title" class="hang">See what measurement reveals.</h2>
+        <p class="figure-wrap">
+          <span class="figure big">30/80 → 83/85</span>
+          <span class="note">configuration checks passed when GitHub Copilot upgraded a SharePoint Framework project, before and after.</span>
+        </p>
+      </div>
+    </div>
+    <dl class="pairs">
+      <div class="row pair">
+        <dt class="l">What we evaluated</dt>
+        <dd class="r measure">
+          Whether GitHub Copilot with Claude Sonnet 4.6 can upgrade a SharePoint Framework (SPFx) project from v1.21.1 to
+          v1.22.2 when a developer just types "Upgrade the project to 1.22.2". Every run compiled and ran, but only 30 of 80
+          configuration checks passed. A skill the SPFx team had already built raised that to 37.
+        </dd>
+      </div>
+      <div class="row pair">
+        <dt class="l">What changed</dt>
+        <dd class="r measure">
+          The docs the agent already reads. The agent knew SPFx, but planned a manual upgrade and read the 1.22 release
+          notes instead of 1.22.2. Release notes pages now use full version numbers, and the migration guide warns that
+          editing package.json by hand breaks the build, pointing to CLI for Microsoft 365. We tested changes with Dev Proxy
+          before shipping them, and several hypotheses didn't survive.
+        </dd>
+      </div>
+      <div class="row pair">
+        <dt class="l">What the numbers mean</dt>
+        <dd class="r measure">
+          Configuration checks passed, added up across five runs: 30 of 80 in April, and 83 of 85 in September after the
+          fixes were live, when every run found and used the CLI without being told. One check was added in between, so
+          read it as a before-and-after pattern, not an exact delta. No new extension, so every developer benefits without
+          installing anything.
+        </dd>
+      </div>
+    </dl>
+    <div class="row">
+      <div class="l"></div>
+      <div class="r">
+        <p>
+          <a href={url('/playbook/appendix-b-worked-example-spfx-end-to-end/')} data-track="case_open"
+            >Read the full worked example</a
+          >
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="why-title">
+    <div class="row">
+      <div class="l"><p class="label">Why it matters</p></div>
+      <div class="r">
+        <h2 id="why-title" class="hang measure">Developers judge your technology by what their agent builds with it.</h2>
+        <p class="measure">
+          When an agent picks a competing service, calls an API you deprecated, or reports success on a broken build, your
+          technology looks broken. Even when your docs are excellent for people.
+        </p>
+        <p id="what-is-ax" class="measure">
+          <dfn><strong>Agent Experience (AX)</strong></dfn> is the experience AI agents have when discovering, choosing, and
+          using your technology. <dfn><strong>Developer Agent Experience (DevAX)</strong></dfn> narrows that to one kind of
+          agent and one kind of user: the experience a coding agent has when a developer asks it to build with your SDK,
+          API, CLI, or framework. Practicing DevAX means improving it systematically. Measurement is how you know whether
+          you did.
+        </p>
+      </div>
+    </div>
+    <div class="row ledger">
+      <div class="l">
+        <p class="label">What the developer saw</p>
+        <p class="ledger-text">A new project. A passing build. An agent reporting success.</p>
+      </div>
+      <div class="r">
+        <p class="label">What they got</p>
+        <p class="ledger-text measure">
+          SharePoint Framework v1.11.0, from July 2020, instead of v1.23.0. Twelve versions and six years behind, from an
+          unpinned <code>npx</code>.
+        </p>
+        <p class="note">
+          <a href={blog('your-agent-just-scaffolded-a-project-from-2020')}>Your agent just scaffolded a project from 2020</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="today-title">
+    <div class="row">
+      <div class="l"><p class="label">The status quo</p></div>
+      <div class="r">
+        <h2 id="today-title" class="hang">How teams handle it today.</h2>
+        <p class="measure">
+          Skills, MCP servers, and documentation can all help agents work better with your technology. The question is
+          where they make a difference—and whether that difference is worth the cost.
+        </p>
+      </div>
+    </div>
+    <dl class="pairs">
+      <div class="row pair">
+        <dt class="l">Follow a list of AX best practices</dt>
+        <dd class="r measure">
+          A good start. But a change that sounds agent-friendly can make agents worse, or more expensive. Passing CLI
+          arguments as JSON did both.
+        </dd>
+      </div>
+      <div class="row pair">
+        <dt class="l">Ship a skill or an MCP server</dt>
+        <dd class="r measure">
+          It helps developers who install it, at a token cost on every run. Fixing the docs agents already read helps every
+          developer.
+        </dd>
+      </div>
+      <div class="row pair">
+        <dt class="l">Wait for smarter models</dt>
+        <dd class="r measure">
+          Newer isn't always better at your tasks. On architecture work, a newer model completed the same share of tasks at
+          lower quality, with 12× the tokens at the median.
+        </dd>
+      </div>
+      <div class="row pair">
+        <dt class="l">Add an llms.txt</dt>
+        <dd class="r measure">
+          We haven't found evidence that agents read it, so this site doesn't have one. The playbook ships as <a
+            href={SKILL_URL}>an agent skill</a
+          > instead.
+        </dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="section" aria-labelledby="stack-title">
+    <div class="row">
+      <div class="l"><p class="label">The AX stack</p></div>
+      <div class="r">
+        <h2 id="stack-title" class="hang">Where you can win.</h2>
+      </div>
+    </div>
+    <dl class="pairs stack">
+      <div class="row pair">
+        <dt class="l"><span class="swatch hatched" aria-hidden="true"></span>The model</dt>
+        <dd class="r measure">Fixed. You can't change it, and a model that learned your docs in training won't see your update until the next one ships.</dd>
+      </div>
+      <div class="row pair">
+        <dt class="l"><span class="swatch hatched" aria-hidden="true"></span>The harness</dt>
+        <dd class="r measure">The agent app that runs the model. You can only influence it through its vendor.</dd>
+      </div>
+      <div class="row pair">
+        <dt class="l"><span class="swatch solid" aria-hidden="true"></span>Everything the agent reads and calls</dt>
+        <dd class="r measure">
+          Yours. Your <strong>docs</strong>, which an agent reading them at work sees on its very next run. Your <a
+            class="term"
+            href={url('/glossary/#agent-extensions')}>agent extensions</a
+          >: skills, MCP servers, instruction files, and custom agents. And your <strong>interfaces</strong>: APIs, SDKs,
+          CLIs, error messages, and scaffolders.
+        </dd>
+      </div>
+    </dl>
+    <div class="row">
+      <div class="l"></div>
+      <div class="r">
+        <p class="note">
+          <a href={blog('the-ax-stack-whats-fixed-where-you-can-win')}>The AX stack: what's fixed and where you can win</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="method-title">
+    <div class="row">
+      <div class="l"><p class="label">The practice</p></div>
+      <div class="r">
+        <h2 id="method-title" class="hang">Measure, don't guess.</h2>
+        <p class="measure">
+          Start with the work developers actually need to accomplish. Measure how agents perform today, then improve what
+          matters.
+        </p>
+        <ol class="steps measure">
+          <li><strong>Define the work.</strong> Choose representative development scenarios and success criteria.</li>
+          <li>
+            <strong>Establish a <a class="term" href={url('/glossary/#bare-baseline')}>baseline</a>.</strong> Compare relevant
+            agents and models without added interventions.
+          </li>
+          <li>
+            <strong>Find the gaps.</strong> Identify failures, unnecessary task costs, and opportunities to improve.
+          </li>
+          <li>
+            <strong>Make targeted changes.</strong> Improve documentation, SDKs, skills, MCP servers, or configurations.
+          </li>
+          <li>
+            <strong>Measure again.</strong> Compare outcome quality and total <a
+              class="term"
+              href={url('/glossary/#task-cost')}>task cost</a
+            >, and reevaluate as conditions change.
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section playbook" aria-labelledby="playbook-title">
+    <div class="row">
+      <div class="r">
+        <h2 id="playbook-title" class="hang">The AX Practitioner Playbook.</h2>
+        <p class="measure">
+          From your first baseline to measuring improvements, the AX Practitioner Playbook shows you how to evaluate AI
+          coding agents on the work that matters to your developers.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href={url('/playbook/')} data-track="playbook_open" data-track-label="playbook-section"
+            >Read the Playbook</a
+          >
+          <a class="btn" href={PDF_URL} data-track="playbook_pdf" data-track-label="playbook-section">Download the PDF</a>
+        </div>
+        <p class="measure">
+          <strong>Or install the skill</strong> and ask the playbook from your agent. The <a
+            href={SKILL_URL}
+            data-track="playbook_skill"
+            data-track-label="playbook-section">AX Practitioner skill</a
+          > answers questions, walks you through the method, and reviews your eval against the checklist.
+        </p>
+        <InstallCommand
+          command={SKILL_INSTALL}
+          name="the AX Practitioner skill"
+          track="playbook_skill_install_copy"
+          trackLabel="playbook-section"
+        />
+      </div>
+      <div class="l">
+        <ol class="toc" aria-label="Chapters">
+          {
+            toc.map((c) => (
+              <li>
+                <a href={url(`/playbook/${c.slug}/`)}>{c.title}</a>
+                <span class="toc-n">{/^\d+$/.test(c.number) ? c.number : `App. ${c.number}`}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="tools-title">
+    <div class="row">
+      <div class="l"><p class="label">Open source</p></div>
+      <div class="r">
+        <h2 id="tools-title" class="hang">Tools for each step.</h2>
+      </div>
+    </div>
+    <dl class="pairs">
+      {
+        stages.map((s) => (
+          <div class="row pair">
+            <dt class="l">
+              {s.name}
+              <span class="q">{s.question}</span>
+            </dt>
+            <dd class="r measure">
+              <ul class="inline-list">
+                {tools
+                  .filter((t) => t.stage === s.id)
+                  .map((t) => (
+                    <li>
+                      <a href={t.url} data-track="tool_open" data-track-label={t.name}>
+                        {t.name}
+                      </a>
+                    </li>
+                  ))}
+              </ul>
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+    <div class="row">
+      <div class="l"></div>
+      <div class="r"><p><a href={url('/tools/')}>What each tool does, and how to install it</a></p></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="read-title">
+    <div class="row">
+      <div class="l"><p class="label">Research</p></div>
+      <div class="r">
+        <h2 id="read-title" class="hang">Read what we measured.</h2>
+      </div>
+    </div>
+    {
+      featuredQuestions.map((q) => (
+        <div class="row pair">
+          <h3 class="l q-title">{q.question}</h3>
+          <ul class="r pieces measure">
+            {q.pieces
+              .filter((p) => p.kind === 'research')
+              .slice(0, 3)
+              .map((p) => (
+                <li>
+                  <a href={p.url} data-track="research_open" data-track-label={p.title}>
+                    {p.title}
+                  </a>
+                  {p.note && <span class="note">{p.note}</span>}
+                </li>
+              ))}
+          </ul>
+        </div>
+      ))
+    }
+    <div class="row">
+      <div class="l"></div>
+      <div class="r">
+        <p class="actions">
+          <a href={url('/articles/')}>Everything, by question</a>
+          <a href={url('/articles/#all')}>All {articleCount} articles, research and opinions</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="faq-title">
+    <div class="row">
+      <div class="l"><p class="label">Objections</p></div>
+      <div class="r">
+        <h2 id="faq-title" class="hang">Questions we get.</h2>
+      </div>
+    </div>
+    <dl class="pairs">
+      <div class="row pair">
+        <dt class="l">Isn't this just developer experience?</dt>
+        <dd class="r measure">
+          DevAX is where DX and AX meet: your developers' experience now runs through their coding agent. It keeps one of
+          DX's oldest lessons: conventions help, but you still watch real users to know whether your product works.
+          Agents are users now too, and they're easier to watch. You can run the same task five times with and without a
+          change, which you'd never ask of a room full of developers.
+        </dd>
+      </div>
+      <div class="row pair">
+        <dt class="l">Does this apply to agents that browse my site or use my app?</dt>
+        <dd class="r measure">
+          Some of it transfers, but that's not what we measured. Everything here comes from coding agents doing
+          development work for developers. For Agent Experience across every kind of agent, see <a
+            href="https://agentexperience.ax/">agentexperience.ax</a
+          >.
+        </dd>
+      </div>
+      <div class="row pair">
+        <dt class="l">Isn't this generative engine optimization?</dt>
+        <dd class="r measure">
+          GEO is about getting AI search to mention your product. That overlaps with propensity. DevAX goes further and
+          asks whether the coding agent uses your technology correctly once it has picked it.
+        </dd>
+      </div>
+      <div class="row pair">
+        <dt class="l">We'll deal with agents later.</dt>
+        <dd class="r measure">
+          Your developers are already asking coding agents to build with your technology. Without measurement, the only
+          evidence you have is a demo that looked fine.
+        </dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="section final" aria-labelledby="final-title">
+    <div class="row">
+      <div class="l"></div>
+      <div class="r">
+        <h2 id="final-title" class="hang">Stop guessing.</h2>
+        <p class="measure">
+          Find out how AI coding agents work with your technology when developers build with it—and what you can do to
+          improve the outcome.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href={url('/playbook/')} data-track="playbook_open" data-track-label="final"
+            >Read the Playbook</a
+          >
+          <a class="btn" href={PDF_URL} data-track="playbook_pdf" data-track-label="final">Download the PDF</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding-top: clamp(3rem, 9vw, 8rem);
+  }
+
+  .hero-title .l {
+    padding-right: var(--off);
+  }
+
+  .hero-title .r {
+    align-self: end;
+  }
+
+  .hero-body {
+    margin-top: clamp(1.75rem, 4vw, 3rem);
+  }
+
+  .lede {
+    font-size: clamp(1.15rem, 1rem + 0.5vw, 1.4rem);
+    line-height: 1.45;
+  }
+
+  .ledger {
+    margin-top: clamp(2.5rem, 6vw, 4.5rem);
+  }
+
+  .ledger .l > * + * {
+    margin-top: 0.5rem;
+  }
+
+  .ledger-text,
+  .path-lead {
+    font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.7rem);
+    line-height: 1.25;
+    font-weight: 600;
+  }
+
+  .path {
+    padding-block: 1.5rem;
+  }
+
+  .path .r > * + * {
+    margin-top: 0.85rem;
+  }
+
+  #what-is-ax dfn {
+    font-style: normal;
+  }
+
+  .ledger .l .ledger-text {
+    color: var(--ink-2);
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+    text-decoration-color: color-mix(in srgb, var(--ink) 55%, transparent);
+  }
+
+  .pairs {
+    margin-top: clamp(1.5rem, 4vw, 2.75rem);
+  }
+
+  .pair {
+    padding-block: 1rem;
+  }
+
+  .pair dt,
+  .q-title {
+    font-weight: 700;
+    font-size: 1.12rem;
+    line-height: 1.3;
+  }
+
+  .pair .q {
+    display: block;
+    font-weight: 400;
+    font-size: 0.95rem;
+    color: var(--ink-2);
+  }
+
+  .steps {
+    padding-left: 1.4rem;
+  }
+
+  .steps li + li {
+    margin-top: 0.65rem;
+  }
+
+  .steps li::marker {
+    font-family: var(--mono);
+    font-weight: 700;
+  }
+
+  .swatch {
+    display: inline-block;
+    width: 0.8em;
+    height: 0.8em;
+    margin-right: 0.5em;
+    border: 1px solid var(--ink);
+    vertical-align: -0.05em;
+  }
+
+  .swatch.hatched {
+    background: var(--hatch);
+  }
+
+  .swatch.solid {
+    background: var(--ink);
+  }
+
+  .toc {
+    list-style: none;
+    padding: 0;
+    font-size: 0.95rem;
+    line-height: 1.35;
+  }
+
+  .toc li {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding-block: 0.2rem;
+  }
+
+  .toc a {
+    text-decoration: none;
+  }
+
+  .toc a:hover {
+    text-decoration: underline;
+  }
+
+  .toc-n {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    color: var(--ink-2);
+    min-width: 3.2rem;
+    text-align: right;
+  }
+
+  .figure.big {
+    font-size: clamp(2.4rem, 1.4rem + 3.6vw, 4.75rem);
+  }
+
+  .figure-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem 1rem;
+  }
+
+  .figure-wrap .note {
+    max-width: 18rem;
+  }
+
+  .inline-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    list-style: none;
+    padding: 0;
+  }
+
+  .pieces {
+    list-style: none;
+    padding-block: 0;
+    padding-right: 0;
+  }
+
+  .pieces li + li {
+    margin-top: 0.75rem;
+  }
+
+  .pieces .note {
+    display: block;
+  }
+
+  .final h2 {
+    font-size: clamp(2.6rem, 1.4rem + 4.4vw, 5.25rem);
+  }
+
+  /* The heading comes first in reading order; the chapter list still sits in the left column. */
+  .playbook .row > .l {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .playbook .row > .r {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  @media (max-width: 56rem) {
+    .hero-title .l {
+      padding-right: 0;
+    }
+
+    .toc li {
+      justify-content: flex-start;
+      flex-direction: row-reverse;
+    }
+
+    .toc-n {
+      text-align: left;
+    }
+
+    .playbook .row {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .playbook .l {
+      margin-top: 2rem;
+    }
+  }
+</style>
