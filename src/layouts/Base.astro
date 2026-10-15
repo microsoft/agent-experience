@@ -38,6 +38,7 @@ const ogImage = new URL(url('/og.png'), Astro.site);
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="alternate" type="application/rss+xml" title="DevAX research and opinions" href={url('/articles/feed.xml')} />
+    <script is:inline id="wcp-consent-script" src="https://wcpstatic.microsoft.com/mscc/lib/v2/wcp-consent.js" defer></script>
     <script is:inline>
       document.documentElement.classList.add('js');
       try {
@@ -47,6 +48,7 @@ const ogImage = new URL(url('/og.png'), Astro.site);
     </script>
   </head>
   <body>
+    <div id="cookie-banner"></div>
     <a class="skip" href="#main">Skip to content</a>
     <div class="frame">
       <Header />

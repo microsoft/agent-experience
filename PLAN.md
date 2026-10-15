@@ -352,7 +352,7 @@ Done:
 To do:
 
 - **Playbook:** replace `content/playbook.md` with the full text. Every `# ` heading becomes a chapter; "Appendix X: ..." headings become appendices.
-- **Analytics:** wire 1DS/Clarity and cookie consent into `src/components/Analytics.astro`. Every call to action already emits `data-track` events.
+- ~~**Analytics:** wire 1DS/Clarity and cookie consent into `src/components/Analytics.astro`. Every call to action already emits `data-track` events.~~ Done: Clarity behind the Microsoft (WCP) cookie consent banner. `axTrack` events are sent as Clarity custom events.
 - **Share cards:** add per-score share cards for "Call it". The site uses a single OG image today.
 - ~~**Install commands:** add the AX Practitioner skill command (`src/data/tools.ts`).~~ Done: `SKILL_INSTALL` in `src/lib/playbook.ts`, shown on the homepage, the playbook pages, and the tools page.
 - **Repo:** create `microsoft/agent-experience`. The footer already links to it.
