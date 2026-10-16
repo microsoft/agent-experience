@@ -135,6 +135,18 @@ if (args.includes('--stills')) {
     '-movflags', '+faststart', '-shortest', preview,
   ]);
   console.log(`video (plays with sound in VS Code) → ${preview}`);
+
+  // The homepage hero embeds a lighter encode, with the undecided "Does it hurt or help?" card as its poster.
+  if (name === 'devax-reel.mp4') {
+    const site = join(root, 'public');
+    await run(ffmpeg, [
+      '-y', '-loglevel', 'error', '-i', out,
+      '-c:v', 'libx264', '-preset', 'slow', '-crf', '24', '-tune', 'animation', '-pix_fmt', 'yuv420p',
+      '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', join(site, 'devax-reel.mp4'),
+    ]);
+    await run(ffmpeg, ['-y', '-loglevel', 'error', '-ss', '38', '-i', out, '-frames:v', '1', '-vf', 'scale=1280:-1', '-q:v', '3', join(site, 'devax-reel-poster.jpg')]);
+    console.log(`site copy → ${join(site, 'devax-reel.mp4')} (+ poster)`);
+  }
 }
 
 await browser.close();

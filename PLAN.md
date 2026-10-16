@@ -252,7 +252,7 @@ The first version spent more time explaining the problem than helping visitors s
 
 We're testing which audience and which message lead to meaningful engagement, not just clicks.
 
-1. **Hero.** H1, then what AX helps you do, then **Read the Playbook** and **Download the PDF**.
+1. **Hero.** H1, then what AX helps you do, then **Read the Playbook** and, as the AI-native option, the AX Practitioner skill's install command. Beside them, in the left column, the 90-second DevAX reel: click to play, with only its metadata preloaded (about 170 KB) so the player shows the length up front, and a text version. The PDF is offered in the playbook section, the final call to action, and the playbook pages.
 2. **Call it.** "Test your instincts": the full set of 8 cards, with a running score. After the first call: *"Your intuition might be right. But without measuring, you don't know. That's what AX is for."*
 3. **What do you want to improve?** Two ways in: your technology, or your agent setup. Each links to a playbook chapter and a research question.
 4. **See what measurement reveals.** The SPFx worked example: 30/80 → 83/85 configuration checks, what was evaluated, what changed, and what the numbers mean. Links to Appendix B.
@@ -321,6 +321,7 @@ Posts stay on the Dev Blog and the personal blog. The site aggregates their link
 - The playbook HTML is generated at build time from the markdown in `microsoft/scope`, if that markdown is the full text. That keeps a single source of truth.
 - Analytics: 1DS/Clarity behind Microsoft cookie consent. Events to track:
   - guess made, and full game completed
+  - reel played, and reel watched to the end
   - score shared
   - playbook chapter 1 opened, and chapter 11 reached
   - PDF downloaded
@@ -347,6 +348,7 @@ Done:
 - Talks page, with talks from the European AI and Cloud Summit 2026 and Global AI New York, and an upcoming one at AI DevCon NYC. The page and its nav link only appear while `src/data/talks.ts` has entries.
 - Copy lint (`scripts/lint-copy.mjs`) that runs before every build.
 - `public/og.png`.
+- The 90-second DevAX reel in the homepage hero (`public/devax-reel.mp4`, 5.9 MB, plus a poster). The source lives in `reel/`, and a full `npm run render` there refreshes the site copy. Accessibility: the reel is labelled as a video version of the text that follows it, which uses WCAG's "media alternative for text" exception for 1.2.1–1.2.5, including audio description. The label is visually hidden and tied to the video with `aria-describedby`. The visible "Read it as text" toggle shows sighted visitors the same relationship. That only holds while the text version in `index.astro` covers everything the reel shows, so update both together. Captions (`public/devax-reel.en.vtt`) note that there's music and no narration.
 - GitHub Pages workflow with a nightly rebuild.
 
 To do:

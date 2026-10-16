@@ -6,15 +6,20 @@
 
 ## Homepage
 
-### Hero (H1, what AX helps you do, playbook and PDF)
+### Hero (H1, what AX helps you do, playbook, skill, and reel)
 
 **How it helps**
 - The H1 states our position, so problem-aware visitors immediately see a point of view.
 - The supporting line says what AX helps you do: find what works, fix what doesn't, and measure the impact on quality and task cost. The formal definition moved to "Why it matters" (`#what-is-ax`).
+- The skill install command gives an AI-native way in next to the playbook. Copying it counts as practicing, the same as opening the playbook.
+- The 90-second reel gives the whole idea to visitors who won't read yet. Its poster shows a "Call it" card undecided on the baseline, so it teases the game without giving away the answer.
 
 **Improvements**
-- ~~"Read the playbook" is a big ask before we've shown any value. Lead with "Test your instincts" (the game), or a lighter first step ("Measure your first change"), and keep the playbook as the second option.~~ Decided against: the playbook is the primary action and the PDF the second. "Call it" follows directly after the hero, and there's no first-eval call to action until the tooling exists.
+- ~~"Read the playbook" is a big ask before we've shown any value. Lead with "Test your instincts" (the game), or a lighter first step ("Measure your first change"), and keep the playbook as the second option.~~ Decided against: the playbook is the primary action. "Call it" follows directly after the hero, and there's no first-eval call to action until the tooling exists.
 - ~~Add a line aimed at extended-stage teams under the definition: "Already shipped a skill or MCP server? Find out if it works."~~ Moved: the "Your technology" path links to "Is our skill or MCP server actually working?"
+- Compare `reel_play` and `reel_complete` with what viewers do next (playbook opens, skill installs, "Call it" starts). If the reel pulls attention from the game without lifting the playbook or the skill, move it lower.
+- The reel shows the skill in one line. A short clip of someone asking the playbook a question from their agent would back up the skill call to action better.
+- The reel reveals 2 of the 8 "Call it" answers (CLI JSON input and the smartest model). Re-cut the web version if that hurts game completion.
 
 ### "Call it"
 

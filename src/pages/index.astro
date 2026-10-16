@@ -20,7 +20,6 @@ const articleCount = (await articles()).length;
       <span class="r">until you measure it.</span>
     </h1>
     <div class="row hero-body">
-      <div class="l"></div>
       <div class="r">
         <p class="lede measure">
           <strong>Developer Agent Experience (DevAX)</strong> helps you understand, measure, and improve how AI coding
@@ -31,8 +30,74 @@ const articleCount = (await articles()).length;
           <a class="btn btn-primary" href={url('/playbook/')} data-track="playbook_open" data-track-label="hero"
             >Read the Playbook</a
           >
-          <a class="btn" href={PDF_URL} data-track="playbook_pdf" data-track-label="hero">Download the PDF</a>
         </div>
+        <p class="measure">
+          <strong>Or ask your coding agent.</strong> Install the <a
+            href={SKILL_URL}
+            data-track="playbook_skill"
+            data-track-label="hero">AX Practitioner skill</a
+          > and ask the playbook questions while you work.
+        </p>
+        <InstallCommand
+          command={SKILL_INSTALL}
+          name="the AX Practitioner skill"
+          track="playbook_skill_install_copy"
+          trackLabel="hero"
+        />
+      </div>
+      <div class="l">
+        <figure class="reel">
+          <video
+            controls
+            playsinline
+            preload="metadata"
+            poster={url('/devax-reel-poster.jpg')}
+            width="1920"
+            height="1080"
+            aria-label="DevAX in 90 seconds"
+            aria-describedby="reel-note"
+            data-reel
+          >
+            <source src={url('/devax-reel.mp4')} type="video/mp4" />
+            <track kind="captions" src={url('/devax-reel.en.vtt')} srclang="en" label="English" />
+            <a href={url('/devax-reel.mp4')}>Download the video (MP4)</a>
+          </video>
+          <figcaption class="note">
+            <span id="reel-note" class="visually-hidden">A video version of the text that follows. Music, no narration.</span>
+            <details class="reel-text">
+              <summary>Read it as text</summary>
+              <ol>
+                <li>Every coding agent best practice is a guess until you measure it.</li>
+                <li>Your audience now includes AI coding agents.</li>
+                <li>
+                  What the developer saw: they asked an agent to create a SharePoint Framework web part. The build passed,
+                  and the agent reported "Done. Your web part is ready." What they got: version 1.11.0, from July 2020. Six
+                  years out of date.
+                </li>
+                <li>Developers judge your technology by what their agent builds with it.</li>
+                <li>
+                  Does it hurt or help? Letting agents pass your CLI arguments as one JSON payload hurts: 4–11× the cost
+                  per task, and correctness never went up. Using the smartest model available helps at a price: +1 point
+                  at 5.6× the cost per run.
+                </li>
+                <li>Developer Agent Experience (DevAX). Find what works. Fix what doesn't. Measure the impact.</li>
+                <li>
+                  Worked example: one SPFx upgrade, no new extension. We fixed the docs the agent already reads.
+                  Configuration checks passed went from 30/80 before to 83/85 after.
+                </li>
+                <li>
+                  What do you want to improve? Your technology: docs, skills, MCP servers, SDKs, and APIs. Your agent
+                  setup: skills, MCP servers, models, and instructions. One method.
+                </li>
+                <li>
+                  Start here: the AX Practitioner Playbook. Read it, download it, or ask your coding agent.
+                  aka.ms/ax-playbook
+                </li>
+                <li>Measure, don't guess. aka.ms/agent-experience</li>
+              </ol>
+            </details>
+          </figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -473,6 +538,12 @@ const articleCount = (await articles()).length;
   </section>
 </Base>
 
+<script>
+  const reel = document.querySelector<HTMLVideoElement>('[data-reel]');
+  reel?.addEventListener('play', () => window.axTrack?.('reel_play', { label: 'hero' }), { once: true });
+  reel?.addEventListener('ended', () => window.axTrack?.('reel_complete', { label: 'hero' }), { once: true });
+</script>
+
 <style>
   .hero {
     padding-top: clamp(3rem, 9vw, 8rem);
@@ -493,6 +564,49 @@ const articleCount = (await articles()).length;
   .lede {
     font-size: clamp(1.15rem, 1rem + 0.5vw, 1.4rem);
     line-height: 1.45;
+  }
+
+  .reel {
+    margin: 0 0 0 auto;
+    max-width: 34rem;
+  }
+
+  /* The video follows the intro in reading and focus order, but sits in the left column beside it. */
+  .hero-body > .l {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .hero-body > .r {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .reel video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent);
+    background: var(--paper);
+  }
+
+  .reel figcaption {
+    margin-top: 0.4rem;
+  }
+
+  .reel-text summary {
+    cursor: pointer;
+    color: var(--ink);
+  }
+
+  .reel-text ol {
+    margin: 0.75rem 0 0;
+    padding-left: 1.4rem;
+    text-align: left;
+  }
+
+  .reel-text li + li {
+    margin-top: 0.4rem;
   }
 
   .ledger {
@@ -666,6 +780,21 @@ const articleCount = (await articles()).length;
   @media (max-width: 56rem) {
     .hero-title .l {
       padding-right: 0;
+    }
+
+    /* On one column, the intro and the calls to action come before the video. */
+    .hero-body > .l,
+    .hero-body > .r {
+      grid-column: 1;
+      grid-row: auto;
+    }
+
+    .hero-body .l {
+      margin-top: 2.5rem;
+    }
+
+    .reel {
+      margin: 0;
     }
 
     .toc li {
