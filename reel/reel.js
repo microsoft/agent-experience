@@ -320,8 +320,10 @@ lineTo(960, bar(27) - 0.6);
 enter('#sWays', bar(27) - 0.25, { type: 'split', dur: 0.5 });
 emerge('#sWays .mL', bar(27) + 0.15);
 emerge('#sWays .mR', bar(27) + 0.23);
-$$('#wL > *').forEach((el, i) => tl.fromTo(el, { autoAlpha: 0, x: 40 }, { autoAlpha: 1, x: 0, duration: 0.6, ease: 'expo.out' }, bar(27) + BEAT * 2 + i * 0.25));
-$$('#wR > *').forEach((el, i) => tl.fromTo(el, { autoAlpha: 0, x: -40 }, { autoAlpha: 1, x: 0, duration: 0.6, ease: 'expo.out' }, bar(28) + i * 0.25));
+[['#wL', 40, bar(27) + BEAT * 2], ['#wR', -40, bar(28)]].forEach(([id, dx, t0]) => {
+  tl.fromTo(`${id} .h2`, { autoAlpha: 0, x: dx }, { autoAlpha: 1, x: 0, duration: 0.6, ease: 'expo.out' }, t0);
+  $$(`${id} .chip`).forEach((c, i) => tl.fromTo(c, { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: 'back.out(2)' }, t0 + 0.35 + i * 0.09));
+});
 gsap.set('#oneM', { autoAlpha: 0 });
 stampIn('#oneM', bar(29), -3);
 drift('#sWays', bar(27), bar(30));
