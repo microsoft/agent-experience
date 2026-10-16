@@ -89,7 +89,7 @@
 ### Playbook section
 
 **How it helps**
-- This is the main conversion point, with three ways in: read online, download the PDF, or use the skill.
+- This is the main conversion point, with two ways in: read online or use the skill. The PDF is on the playbook pages.
 
 **Improvements**
 - ~~Real content has to land.~~ Done: the chapters now hold the full playbook text.
@@ -128,7 +128,7 @@
 - It catches people who read to the end.
 
 **Improvements**
-- ~~Offer two paths: "Measure your first change" → `/start/`, and "Read the playbook".~~ Decided: "Read the Playbook" and "Download the PDF" until eval tooling exists.
+- ~~Offer two paths: "Measure your first change" → `/start/`, and "Read the playbook".~~ Decided: "Read the Playbook" and the skill's install command, matching the hero, until eval tooling exists. The PDF is on the playbook pages.
 
 ## Other pages
 

@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import CallIt from '../components/CallIt.astro';
 import { url } from '../lib/url';
 import InstallCommand from '../components/InstallCommand.astro';
-import { chapters, PDF_URL, SKILL_INSTALL, SKILL_URL } from '../lib/playbook';
+import { chapters, SKILL_INSTALL, SKILL_URL } from '../lib/playbook';
 import { stages, tools } from '../data/tools';
 import { articles, curated } from '../lib/articles';
 
@@ -368,7 +368,6 @@ const articleCount = (await articles()).length;
           <a class="btn btn-primary" href={url('/playbook/')} data-track="playbook_open" data-track-label="playbook-section"
             >Read the Playbook</a
           >
-          <a class="btn" href={PDF_URL} data-track="playbook_pdf" data-track-label="playbook-section">Download the PDF</a>
         </div>
         <p class="measure">
           <strong>Or install the skill</strong> and ask the playbook from your agent. The <a
@@ -531,8 +530,20 @@ const articleCount = (await articles()).length;
           <a class="btn btn-primary" href={url('/playbook/')} data-track="playbook_open" data-track-label="final"
             >Read the Playbook</a
           >
-          <a class="btn" href={PDF_URL} data-track="playbook_pdf" data-track-label="final">Download the PDF</a>
         </div>
+        <p class="measure">
+          <strong>Or ask your coding agent.</strong> Install the <a
+            href={SKILL_URL}
+            data-track="playbook_skill"
+            data-track-label="final">AX Practitioner skill</a
+          > and ask the playbook questions while you work.
+        </p>
+        <InstallCommand
+          command={SKILL_INSTALL}
+          name="the AX Practitioner skill"
+          track="playbook_skill_install_copy"
+          trackLabel="final"
+        />
       </div>
     </div>
   </section>

@@ -252,7 +252,7 @@ The first version spent more time explaining the problem than helping visitors s
 
 We're testing which audience and which message lead to meaningful engagement, not just clicks.
 
-1. **Hero.** H1, then what AX helps you do, then **Read the Playbook** and, as the AI-native option, the AX Practitioner skill's install command. Beside them, in the left column, the 90-second DevAX reel: click to play, with only its metadata preloaded (about 170 KB) so the player shows the length up front, and a text version. The PDF is offered in the playbook section, the final call to action, and the playbook pages.
+1. **Hero.** H1, then what AX helps you do, then **Read the Playbook** and, as the AI-native option, the AX Practitioner skill's install command. Beside them, in the left column, the 90-second DevAX reel: click to play, with only its metadata preloaded (about 170 KB) so the player shows the length up front, and a text version. The PDF is offered on the playbook pages.
 2. **Call it.** "Test your instincts": the full set of 8 cards, with a running score. After the first call: *"Your intuition might be right. But without measuring, you don't know. That's what AX is for."*
 3. **What do you want to improve?** Two ways in: your technology, or your agent setup. Each links to a playbook chapter and a research question.
 4. **See what measurement reveals.** The SPFx worked example: 30/80 → 83/85 configuration checks, what was evaluated, what changed, and what the numbers mean. Links to Appendix B.
@@ -260,7 +260,7 @@ We're testing which audience and which message lead to meaningful engagement, no
 6. **How teams handle it today.** "Skills, MCP servers, and documentation can all help. The question is where they make a difference, and whether it's worth the cost." Then best-practice checklists, shipping a skill, waiting for better models, and llms.txt, one short line each. Small wink: *"There's no llms.txt on this site. We have a skill instead."*
 7. **Where you can win: the AX stack.** Model (fixed), harness (the vendor's), and docs, interfaces and extensions (yours).
 8. **Measure, don't guess.** Five steps: define the work, establish a baseline, find the gaps, make targeted changes, measure again.
-9. **The playbook.** The primary action: **Read the Playbook**, **Download the PDF**, and the AX Practitioner skill's install command with a copy button, for using the playbook from your agent.
+9. **The playbook.** The primary action: **Read the Playbook** and the AX Practitioner skill's install command with a copy button, for using the playbook from your agent.
 10. **Tools, arranged around the loop.**
     - **Observe:** atifact → ATIF Preview
     - **Measure:** Scope
@@ -268,7 +268,7 @@ We're testing which audience and which message lead to meaningful engagement, no
     - **Change without shipping:** Dev Proxy
 11. **Research, grouped by the questions product teams ask.** For example "Is my extension working?", "Which model should I use?", "Why does the agent use my deprecated tool?", "Can I trust my eval?" Each featured piece shows its one key number.
 12. **Objections.** "Isn't this just DX?", "Isn't this GEO?", "Not a priority yet." Each is answered with a number.
-13. **Stop guessing.** **Read the Playbook** and **Download the PDF**.
+13. **Stop guessing.** **Read the Playbook** and the AX Practitioner skill's install command.
 
 No "run your first evaluation" calls to action, waitlists, or release dates until easy-to-use evaluation tooling is available.
 
