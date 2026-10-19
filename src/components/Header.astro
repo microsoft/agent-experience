@@ -18,24 +18,32 @@ const path = Astro.url.pathname;
   </div>
   <div class="r brand-r">
     <a href={url('/')} class="brand" tabindex="-1" aria-hidden="true">Agent Experience</a>
-    <nav aria-label="Main">
-      <ul>
-        {
-          links.map((l) => (
-            <li>
-              <a href={url(l.href)} aria-current={path.startsWith(url(l.href)) ? 'page' : undefined}>
-                {l.label}
-              </a>
-            </li>
-          ))
-        }
-        <li>
-          <button class="theme" type="button" aria-label="Switch color theme">
-            <span class="theme-name">Theme</span>
-          </button>
-        </li>
-      </ul>
-    </nav>
+    <div class="nav-bar">
+      <nav aria-label="Main">
+        <ul>
+          {
+            links.map((l) => (
+              <li>
+                <a href={url(l.href)} aria-current={path.startsWith(url(l.href)) ? 'page' : undefined}>
+                  {l.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <button class="theme" type="button" role="switch" aria-checked="false" aria-label="Dark theme" title="Toggle dark theme">
+        <span class="knob" aria-hidden="true">
+          <svg class="sun" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4.5" />
+            <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" />
+          </svg>
+          <svg class="moon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+            <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z" />
+          </svg>
+        </span>
+      </button>
+    </div>
   </div>
 </header>
 
@@ -84,18 +92,91 @@ const path = Astro.url.pathname;
     text-decoration-thickness: 1.5px;
   }
 
+  .nav-bar {
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+  }
+
+  /* A visual divider keeps the theme switch apart from the navigation links. */
+  .nav-bar::before {
+    content: '';
+    order: 1;
+    align-self: stretch;
+    width: var(--rule);
+    margin-block: 0.2em;
+    background: var(--ink-2);
+    opacity: 0.35;
+  }
+
   .theme {
-    font: inherit;
-    font-weight: 560;
-    color: var(--ink-2);
-    background: none;
-    border: 0;
+    order: 2;
+    flex: none;
+    position: relative;
+    width: 2.6rem;
+    height: 1.5rem;
     padding: 0;
+    border: var(--rule) solid var(--ink-2);
+    border-radius: 999px;
+    background: none;
+    color: var(--ink-2);
     cursor: pointer;
   }
 
   .theme:hover {
-    color: var(--ink);
+    border-color: var(--ink);
+  }
+
+  .knob {
+    position: absolute;
+    top: 50%;
+    left: 0.15rem;
+    display: grid;
+    place-items: center;
+    width: 1.05rem;
+    height: 1.05rem;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--paper);
+    transform: translateY(-50%);
+    transition: transform 160ms ease;
+  }
+
+  .knob svg {
+    grid-area: 1 / 1;
+    width: 0.7rem;
+    height: 0.7rem;
+  }
+
+  .moon {
+    display: none;
+  }
+
+  /* Dark state: driven by CSS so the switch renders correctly before scripts run. */
+  :global(:root[data-theme='dark']) .knob {
+    transform: translate(1.2rem, -50%);
+  }
+
+  :global(:root[data-theme='dark']) .sun {
+    display: none;
+  }
+
+  :global(:root[data-theme='dark']) .moon {
+    display: block;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .knob {
+      transform: translate(1.2rem, -50%);
+    }
+
+    :global(:root:not([data-theme='light'])) .sun {
+      display: none;
+    }
+
+    :global(:root:not([data-theme='light'])) .moon {
+      display: block;
+    }
   }
 
   @media (max-width: 56rem) {
@@ -114,8 +195,17 @@ const path = Astro.url.pathname;
       display: contents;
     }
 
-    nav {
+    .nav-bar {
       flex-basis: 100%;
+      align-items: flex-start;
+    }
+
+    .nav-bar::before {
+      display: none;
+    }
+
+    .theme {
+      margin-left: auto;
     }
   }
 </style>
@@ -123,13 +213,10 @@ const path = Astro.url.pathname;
 <script>
   const root = document.documentElement;
   const button = document.querySelector<HTMLButtonElement>('.theme');
-  const name = button?.querySelector('.theme-name');
   const current = () =>
     root.dataset.theme ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   const render = () => {
-    const next = current() === 'dark' ? 'light' : 'dark';
-    if (name) name.textContent = next === 'dark' ? 'Dark' : 'Light';
-    button?.setAttribute('aria-label', `Switch to ${next} theme`);
+    button?.setAttribute('aria-checked', String(current() === 'dark'));
   };
   button?.addEventListener('click', () => {
     const next = current() === 'dark' ? 'light' : 'dark';
