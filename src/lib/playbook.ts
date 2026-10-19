@@ -11,7 +11,7 @@ export interface Chapter {
   html: string;
 }
 
-export const PDF_URL = 'https://aka.ms/ax-playbook';
+export const PDF_URL = 'https://aka.ms/ax-playbook/pdf';
 export const SKILL_URL = 'https://aka.ms/ax-playbook/skill';
 // The skills CLI doesn't discover skills under docs/ from the bare repo shorthand, so point it at the skill folder.
 export const SKILL_INSTALL = 'npx skills add microsoft/scope/docs/ax-playbook/ax-practitioner';

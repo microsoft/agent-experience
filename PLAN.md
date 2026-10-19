@@ -151,7 +151,7 @@ Also relevant: "Behind SPFx Dev Skills: testing what agents know and fixing what
 
 ### Playbook
 
-- **PDF:** [aka.ms/ax-playbook](http://aka.ms/ax-playbook), which resolves to `microsoft/scope/docs/ax-playbook/ax-playbook.pdf`.
+- **PDF:** [aka.ms/ax-playbook/pdf](https://aka.ms/ax-playbook/pdf), which resolves to `microsoft/scope/docs/ax-playbook/ax-playbook.pdf`.
 - **Skill:** [aka.ms/ax-playbook/skill](http://aka.ms/ax-playbook/skill), which resolves to `microsoft/scope/docs/ax-playbook/ax-practitioner`. It contains `SKILL.md` and a `references/` folder. Modes: Q&A, guided walkthrough, exercise coach, review against the checklist, and diagnose.
 - **Skill eval report:** `docs/ax-playbook/ax-practitioner-skill-report.html`.
 - **Structure:**
