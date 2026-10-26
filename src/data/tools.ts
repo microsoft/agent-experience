@@ -53,6 +53,14 @@ export const tools: Tool[] = [
     installUrl: 'https://microsoft.github.io/scope/',
   },
   {
+    name: 'skillfid',
+    stage: 'measure',
+    summary:
+      'Tests knowledge skills built from a source corpus. Generates corpus-grounded questions and criteria, then measures the lift the skill adds over a closed-book baseline.',
+    url: 'https://github.com/waldekmastykarz/skillfid',
+    install: 'npm install -g skillfid',
+  },
+  {
     name: 'Scope readout preview',
     stage: 'compare',
     summary:
