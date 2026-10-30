@@ -91,6 +91,28 @@ const filters = [
   </section>
 </Base>
 
+<script>
+  const archive = document.getElementById('all');
+  const radios = [...(archive?.querySelectorAll<HTMLInputElement>('input[name="kind"]') ?? [])];
+  const kind = new URLSearchParams(location.search).get('kind');
+  const initial = radios.find((r) => r.value === kind && r.value !== 'all');
+
+  if (initial) {
+    initial.checked = true;
+    if (!location.hash) archive?.scrollIntoView();
+  }
+
+  for (const radio of radios) {
+    radio.addEventListener('change', () => {
+      const next = new URL(location.href);
+      if (radio.value === 'all') next.searchParams.delete('kind');
+      else next.searchParams.set('kind', radio.value);
+      next.hash = 'all';
+      history.replaceState(history.state, '', next);
+    });
+  }
+</script>
+
 <style>
   .q {
     padding-block: clamp(1.5rem, 4vw, 2.5rem);
