@@ -61,14 +61,6 @@ export const tools: Tool[] = [
     install: 'npm install -g skillfid',
   },
   {
-    name: 'VS Code Controller',
-    stage: 'measure',
-    summary:
-      'A VS Code extension that lets you script GitHub Copilot Chat over a local JSON-RPC socket. Pick the model, agent, and mode, send a prompt, and check that the run used what you asked for.',
-    url: 'https://marketplace.visualstudio.com/items?itemName=waldek.vscode-controller',
-    install: 'code --install-extension waldek.vscode-controller',
-  },
-  {
     name: 'Scope readout preview',
     stage: 'compare',
     summary:
