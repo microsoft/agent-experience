@@ -61,6 +61,22 @@ export const tools: Tool[] = [
     install: 'npm install -g skillfid',
   },
   {
+    name: 'Vally VS Code executor',
+    stage: 'measure',
+    summary:
+      'Runs Vally evals against GitHub Copilot Chat in the VS Code desktop app, then grades the results in a real developer workspace.',
+    url: 'https://www.npmjs.com/package/vally-vscode',
+    install: 'npm install --save-dev @microsoft/vally-cli vally-vscode',
+  },
+  {
+    name: 'Vally Claude Code CLI executor',
+    stage: 'measure',
+    summary:
+      'Runs Vally evals against the Claude Code CLI in a real workspace, then grades files, tool calls, and responses.',
+    url: 'https://www.npmjs.com/package/vally-claudecodecli',
+    install: 'npm install --save-dev @microsoft/vally-cli vally-claudecodecli',
+  },
+  {
     name: 'VS Code Controller',
     stage: 'measure',
     summary:
