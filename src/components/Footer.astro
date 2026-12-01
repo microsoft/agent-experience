@@ -1,0 +1,67 @@
+---
+import { url } from '../lib/url';
+---
+
+<footer class="site-footer">
+  <div class="row">
+    <div class="l">
+      <p class="who">DevRel at Microsoft</p>
+    </div>
+    <div class="r">
+      <p class="measure">
+        Each result on this site holds for the scenarios and agent profile we measured. Yours may differ, and that's
+        exactly why you measure.
+      </p>
+      <p class="measure note">
+        Mathias Biilmann of Netlify coined the term Agent Experience in January 2025, for every agent that uses your
+        product. This site focuses on one slice of it, Developer Agent Experience: coding agents building with developer
+        technology. For AX at large, see <a href="https://agentexperience.ax/">agentexperience.ax</a>.
+      </p>
+      <ul class="links">
+        <li><a href={url('/articles/')}>Articles</a></li>
+        <li><a href={url('/articles/feed.xml')} data-track="feed_subscribe">RSS</a></li>
+        <li><a href={url('/playbook/')}>Playbook</a></li>
+        <li><a href={url('/glossary/')}>Glossary</a></li>
+        <li><a href={url('/tools/')}>Tools</a></li>
+        <li><a href="https://go.microsoft.com/fwlink/?LinkId=521839">Privacy</a></li>
+        <li><a href="https://www.microsoft.com/legal/intellectualproperty/trademarks">Trademarks</a></li>
+        <li><button type="button" class="consent-link" data-cookie-preferences hidden>Manage cookies</button></li>
+      </ul>
+      <p class="measure note">
+        This site uses Microsoft Clarity to record how you use it (heatmaps and session replay) so we can improve it. See
+        the <a href="https://go.microsoft.com/fwlink/?LinkId=521839">Microsoft privacy statement</a>.
+      </p>
+      <p class="note">&copy; Microsoft {new Date().getFullYear()}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding-block: 5rem 3rem;
+  }
+
+  .who {
+    font-weight: 720;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    list-style: none;
+    padding: 0;
+  }
+
+  .consent-link {
+    font: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+</style>

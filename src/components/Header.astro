@@ -1,0 +1,230 @@
+---
+import { url } from '../lib/url';
+import { talks } from '../data/talks';
+
+const links = [
+  { href: '/playbook/', label: 'Playbook' },
+  { href: '/glossary/', label: 'Glossary' },
+  { href: '/tools/', label: 'Tools' },
+  { href: '/articles/', label: 'Articles' },
+  ...(talks.length ? [{ href: '/talks/', label: 'Talks' }] : []),
+];
+const path = Astro.url.pathname;
+---
+
+<header class="site-header row">
+  <div class="l brand-l">
+    <a href={url('/')} class="brand" aria-label="Developer Agent Experience (DevAX), home">Developer</a>
+  </div>
+  <div class="r brand-r">
+    <a href={url('/')} class="brand" tabindex="-1" aria-hidden="true">Agent Experience</a>
+    <div class="nav-bar">
+      <nav aria-label="Main">
+        <ul>
+          {
+            links.map((l) => (
+              <li>
+                <a href={url(l.href)} aria-current={path.startsWith(url(l.href)) ? 'page' : undefined}>
+                  {l.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <button class="theme" type="button" role="switch" aria-checked="false" aria-label="Dark theme" title="Toggle dark theme">
+        <span class="knob" aria-hidden="true">
+          <svg class="sun" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4.5" />
+            <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" />
+          </svg>
+          <svg class="moon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+            <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z" />
+          </svg>
+        </span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    padding-block: 1.6rem;
+    align-items: baseline;
+  }
+
+  .brand {
+    font-weight: 760;
+    font-size: 1.15rem;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+  }
+
+  .brand-r {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+  }
+
+  .brand-r > * + * {
+    margin-top: 0;
+  }
+
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.4rem;
+    list-style: none;
+    padding: 0;
+    align-items: baseline;
+  }
+
+  nav a {
+    text-decoration: none;
+    font-weight: 560;
+  }
+
+  nav a:hover,
+  nav a[aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+  }
+
+  .nav-bar {
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+  }
+
+  /* A visual divider keeps the theme switch apart from the navigation links. */
+  .nav-bar::before {
+    content: '';
+    order: 1;
+    align-self: stretch;
+    width: var(--rule);
+    margin-block: 0.2em;
+    background: var(--ink-2);
+    opacity: 0.35;
+  }
+
+  .theme {
+    order: 2;
+    flex: none;
+    position: relative;
+    width: 2.6rem;
+    height: 1.5rem;
+    padding: 0;
+    border: var(--rule) solid var(--ink-2);
+    border-radius: 999px;
+    background: none;
+    color: var(--ink-2);
+    cursor: pointer;
+  }
+
+  .theme:hover {
+    border-color: var(--ink);
+  }
+
+  .knob {
+    position: absolute;
+    top: 50%;
+    left: 0.15rem;
+    display: grid;
+    place-items: center;
+    width: 1.05rem;
+    height: 1.05rem;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--paper);
+    transform: translateY(-50%);
+    transition: transform 160ms ease;
+  }
+
+  .knob svg {
+    grid-area: 1 / 1;
+    width: 0.7rem;
+    height: 0.7rem;
+  }
+
+  .moon {
+    display: none;
+  }
+
+  /* Dark state: driven by CSS so the switch renders correctly before scripts run. */
+  :global(:root[data-theme='dark']) .knob {
+    transform: translate(1.2rem, -50%);
+  }
+
+  :global(:root[data-theme='dark']) .sun {
+    display: none;
+  }
+
+  :global(:root[data-theme='dark']) .moon {
+    display: block;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .knob {
+      transform: translate(1.2rem, -50%);
+    }
+
+    :global(:root:not([data-theme='light'])) .sun {
+      display: none;
+    }
+
+    :global(:root:not([data-theme='light'])) .moon {
+      display: block;
+    }
+  }
+
+  @media (max-width: 56rem) {
+    .site-header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 0.3rem;
+      padding-left: var(--off);
+    }
+
+    .brand-l {
+      padding: 0;
+    }
+
+    .brand-r {
+      display: contents;
+    }
+
+    .nav-bar {
+      flex-basis: 100%;
+      align-items: flex-start;
+    }
+
+    .nav-bar::before {
+      display: none;
+    }
+
+    .theme {
+      margin-left: auto;
+    }
+  }
+</style>
+
+<script>
+  const root = document.documentElement;
+  const button = document.querySelector<HTMLButtonElement>('.theme');
+  const current = () =>
+    root.dataset.theme ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  const render = () => {
+    button?.setAttribute('aria-checked', String(current() === 'dark'));
+  };
+  button?.addEventListener('click', () => {
+    const next = current() === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem('ax-theme', next);
+    } catch {}
+    render();
+  });
+  render();
+</script>

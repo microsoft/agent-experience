@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import InstallCommand from '../components/InstallCommand.astro';
+import { stages, tools } from '../data/tools';
+---
+
+<Base title="Tools" description="Open-source tools for each step of practicing Developer Agent Experience (DevAX): learn, observe, measure, compare, and change without shipping.">
+  <PageHead label="Open source" title="Tools.">
+    <p>Each tool covers one step of the practice. Use them together, or bring your own.</p>
+  </PageHead>
+
+  {
+    stages.map((s) => (
+      <section class="stage" aria-labelledby={`stage-${s.id}`}>
+        <div class="row">
+          <div class="l">
+            <h2 id={`stage-${s.id}`} class="stage-name">
+              {s.name}
+            </h2>
+            <p class="q">{s.question}</p>
+          </div>
+          <div class="r">
+            {tools
+              .filter((t) => t.stage === s.id)
+              .map((t) => (
+                <article class="tool measure">
+                  <h3>
+                    <a href={t.url} data-track="tool_open" data-track-label={t.name}>
+                      {t.name}
+                    </a>
+                  </h3>
+                  <p>{t.summary}</p>
+                  {t.install && (
+                    <InstallCommand command={t.install} name={t.name} track="tool_install_copy" trackLabel={t.name} />
+                  )}
+                  {!t.install && t.installUrl && (
+                    <p class="note">
+                      <a href={t.installUrl}>How to install {t.name}</a>
+                    </p>
+                  )}
+                </article>
+              ))}
+          </div>
+        </div>
+      </section>
+    ))
+  }
+</Base>
+
+<style>
+  .stage {
+    padding-block: clamp(1.5rem, 4vw, 2.5rem);
+  }
+
+  .stage-name {
+    font-size: 1.35rem;
+  }
+
+  .q {
+    color: var(--ink-2);
+    margin-top: 0.25rem;
+  }
+
+  .tool + .tool {
+    margin-top: 2rem;
+  }
+
+  .tool > * + * {
+    margin-top: 0.5rem;
+  }
+
+  .tool h3 a {
+    text-decoration: none;
+  }
+
+  .tool h3 a:hover {
+    text-decoration: underline;
+  }
+</style>

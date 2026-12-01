@@ -1,0 +1,222 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { sources } from '../data/reading';
+import { articles, curated, type Kind } from '../lib/articles';
+import { url } from '../lib/url';
+
+const [all, questions] = await Promise.all([articles(), curated()]);
+const fmt = new Intl.DateTimeFormat('en', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
+const track: Record<Kind, string> = { research: 'research_open', opinion: 'opinion_open' };
+const filters = [
+  { value: 'all', label: 'All', count: all.length },
+  ...(['research', 'opinion'] as const).map((k) => ({
+    value: k,
+    label: sources[k].label,
+    count: all.filter((a) => a.kind === k).length,
+  })),
+];
+---
+
+<Base title="Articles" description="Every Developer Agent Experience (DevAX) research article and opinion in one place, organized by the questions teams ask about coding agents and their technology.">
+  <PageHead label="Research and opinions" title="Read what we measured.">
+    <p>
+      Find out what coding agents actually do with your technology, why they get it wrong, and which fixes make a
+      difference. The research is based on measured agent runs. The opinions are what we make of it.
+    </p>
+    <p>
+      Start with the question you're facing, or <a href="#all">browse all {all.length} articles</a>. <a
+        href={url('/articles/feed.xml')}
+        data-track="feed_subscribe">Get new ones with RSS</a
+      >.
+    </p>
+  </PageHead>
+
+  {
+    questions.map((q) => (
+      <section class="row q" id={q.id} aria-labelledby={`q-${q.id}`}>
+        <h2 id={`q-${q.id}`} class="l q-title">
+          {q.question}
+        </h2>
+        <ul class="r pieces measure">
+          {q.pieces.map((p) => (
+            <li>
+              <a href={p.url} data-track={track[p.kind]} data-track-label={p.title}>
+                {p.title}
+              </a>
+              {p.series ? (
+                <span class="kind label"> AX series, part {p.series.slice(1)}</span>
+              ) : (
+                p.kind === 'opinion' && <span class="kind label"> {sources.opinion.label}</span>
+              )}
+              {p.note && <span class="note">{p.note}</span>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+
+  <section class="row q archive" id="all" aria-labelledby="all-title">
+    <h2 id="all-title" class="l q-title">All articles</h2>
+    <div class="r measure">
+      <fieldset class="filter">
+        <legend class="visually-hidden">Show</legend>
+        {
+          filters.map((f) => (
+            <label data-track="read_filter" data-track-label={f.value}>
+              <input class="visually-hidden" type="radio" name="kind" value={f.value} checked={f.value === 'all'} />
+              {f.label} <span class="count">{f.count}</span>
+            </label>
+          ))
+        }
+      </fieldset>
+      <ul class="pieces entries">
+        {
+          all.map((a) => (
+            <li data-kind={a.kind}>
+              <a href={a.url} data-track={track[a.kind]} data-track-label={a.title}>
+                {a.title}
+              </a>
+              <span class="meta label">
+                {sources[a.kind].label} · <time datetime={a.date}>{fmt.format(new Date(a.date))}</time> · {a.author} ·{' '}
+                {sources[a.kind].site}
+              </span>
+              {a.description && <span class="note">{a.description}</span>}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const archive = document.getElementById('all');
+  const radios = [...(archive?.querySelectorAll<HTMLInputElement>('input[name="kind"]') ?? [])];
+  const kind = new URLSearchParams(location.search).get('kind');
+  const initial = radios.find((r) => r.value === kind && r.value !== 'all');
+
+  if (initial) {
+    initial.checked = true;
+    if (!location.hash) archive?.scrollIntoView();
+  }
+
+  for (const radio of radios) {
+    radio.addEventListener('change', () => {
+      const next = new URL(location.href);
+      if (radio.value === 'all') next.searchParams.delete('kind');
+      else next.searchParams.set('kind', radio.value);
+      next.hash = 'all';
+      history.replaceState(history.state, '', next);
+    });
+  }
+</script>
+
+<style>
+  .q {
+    padding-block: clamp(1.5rem, 4vw, 2.5rem);
+    scroll-margin-top: 1.5rem;
+  }
+
+  .q-title {
+    font-size: 1.3rem;
+    line-height: 1.25;
+  }
+
+  .pieces {
+    list-style: none;
+    padding-block: 0;
+    padding-right: 0;
+  }
+
+  .pieces li + li {
+    margin-top: 0.9rem;
+  }
+
+  .pieces .note,
+  .pieces .meta {
+    display: block;
+  }
+
+  .kind {
+    white-space: nowrap;
+  }
+
+  .archive {
+    padding-bottom: clamp(3rem, 8vw, 5rem);
+  }
+
+  .entries {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+    padding-left: 0;
+  }
+
+  .entries li + li {
+    margin-top: 0;
+  }
+
+  .entries .meta {
+    margin-top: 0.2rem;
+  }
+
+  .entries .note {
+    margin-top: 0.3rem;
+  }
+
+  .filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    border: 0;
+    margin: 0 0 2rem;
+    padding: 0;
+  }
+
+  .filter label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 0.35em 0.8em;
+    border: var(--rule) solid var(--ink);
+    border-radius: 2px;
+    cursor: pointer;
+  }
+
+  .filter label:hover {
+    background: color-mix(in srgb, var(--ink) 8%, transparent);
+  }
+
+  .filter label:has(:checked) {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .filter label:has(:focus-visible) {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  .count {
+    font-family: var(--mono);
+    font-weight: 400;
+    font-size: 0.85em;
+  }
+
+  .archive:has(input[value='research']:checked) [data-kind='opinion'],
+  .archive:has(input[value='opinion']:checked) [data-kind='research'] {
+    display: none;
+  }
+
+  /* Forced colors drop the inverted background, so mark the selected filter with system highlight colors. */
+  @media (forced-colors: active) {
+    .filter label:has(:checked) {
+      forced-color-adjust: none;
+      background: Highlight;
+      color: HighlightText;
+      border-color: Highlight;
+      outline-color: CanvasText;
+    }
+  }
+</style>

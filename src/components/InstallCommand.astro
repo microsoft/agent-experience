@@ -1,0 +1,85 @@
+---
+interface Props {
+  command: string;
+  name: string;
+  track: string;
+  trackLabel: string;
+}
+
+const { command, name, track, trackLabel } = Astro.props;
+---
+
+<div class="install">
+  <code data-scroll-region={`Install command for ${name}`}>{command}</code>
+  <button type="button" class="copy" data-install-copy={command} data-name={name} data-track={track} data-track-label={trackLabel}>
+    <span class="copy-label">Copy</span><span class="visually-hidden"> install command for {name}</span>
+  </button>
+</div>
+
+<style>
+  .install {
+    display: flex;
+    align-items: stretch;
+    max-width: 32rem;
+    border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent);
+    text-align: left;
+  }
+
+  .install code {
+    flex: 1;
+    min-width: 0;
+    padding: 0.55rem 0.75rem;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .copy {
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--ink);
+    background: none;
+    border: 0;
+    border-left: 1px solid color-mix(in srgb, var(--ink) 35%, transparent);
+    padding-inline: 0.85rem;
+    cursor: pointer;
+  }
+
+  .copy:hover {
+    background: color-mix(in srgb, var(--ink) 8%, transparent);
+  }
+</style>
+
+<script>
+  let status: HTMLElement | undefined;
+  const announce = (message: string) => {
+    if (!status) {
+      status = document.createElement('p');
+      status.className = 'visually-hidden';
+      status.setAttribute('role', 'status');
+      document.body.append(status);
+    }
+    const region = status;
+    region.textContent = '';
+    setTimeout(() => (region.textContent = message), 100);
+  };
+  const timers = new WeakMap<HTMLButtonElement, number>();
+
+  document.addEventListener('click', (e) => {
+    const button = (e.target as Element | null)?.closest<HTMLButtonElement>('[data-install-copy]');
+    if (!button) return;
+    const label = button.querySelector<HTMLElement>('.copy-label')!;
+    const show = (text: string, message: string, ms: number) => {
+      label.textContent = text;
+      announce(message);
+      clearTimeout(timers.get(button));
+      timers.set(button, window.setTimeout(() => (label.textContent = 'Copy'), ms));
+    };
+    Promise.resolve()
+      .then(() => navigator.clipboard.writeText(button.dataset.installCopy!))
+      .then(
+        () => show('Copied', `Copied install command for ${button.dataset.name}.`, 1600),
+        () => show("Couldn't copy", "Couldn't copy. Select the command and copy it manually.", 4000),
+      );
+  });
+</script>

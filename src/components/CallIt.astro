@@ -1,0 +1,594 @@
+---
+import Profile from './Profile.astro';
+import { findings, verdictLabel } from '../data/findings';
+import { url } from '../lib/url';
+
+const total = findings.length;
+---
+
+<section class="callit section" aria-labelledby="callit-title" data-callit>
+  <div class="row intro">
+    <div class="l">
+      <p class="label">Test your instincts</p>
+    </div>
+    <div class="r">
+      <h2 id="callit-title" class="hang">Call it.</h2>
+      <p class="measure">
+        {total} changes teams make so developers get better results from their coding agents. We measured each one against a bare baseline. Did it help (<a
+          class="term"
+          href={url('/glossary/#lift')}>lift</a
+        >), not help (<a class="term" href={url('/glossary/#drag')}>drag</a>), or help at a price too high to keep (<a
+          class="term"
+          href={url('/glossary/#expensive-lift')}>expensive lift</a
+        >)?
+      </p>
+    </div>
+  </div>
+
+  <div class="axis" aria-hidden="true">
+    <span class="axis-drag">Drag</span>
+    <span class="axis-lift">Lift</span>
+  </div>
+
+  <ol class="deck" aria-live="off">
+    {
+      findings.map((f, i) => (
+        <li
+          class="card"
+          id={`claim-${f.id}`}
+          data-id={f.id}
+          data-verdict={f.verdict}
+          data-side={f.verdict === 'drag' ? 'drag' : 'lift'}
+        >
+          <p class="card-meta label">
+            <span>
+              {i + 1} of {total}
+            </span>
+            <span>{f.surface}</span>
+          </p>
+          <h3 class="claim" tabindex="-1">
+            {f.claim}
+          </h3>
+          <div class="choices" role="group" aria-label="Your call">
+            <button type="button" class="btn" data-guess="drag">
+              Drag
+            </button>
+            <button type="button" class="btn" data-guess="lift">
+              Lift
+            </button>
+            <button type="button" class="btn" data-guess="expensive-lift">
+              Expensive lift
+            </button>
+          </div>
+          <div class="reveal" tabindex="-1">
+            <p class="verdict">
+              <span class="your-call">
+                You called <span class="marked guess" />. <span class="outcome" />
+              </span>
+              <strong>The eval found: {verdictLabel[f.verdict]}.</strong>
+            </p>
+            <div class={`bar bar-${f.verdict}`} aria-hidden="true">
+              <span />
+            </div>
+            <p class="figure-wrap">
+              <span class="figure">{f.figure}</span>
+              <span class="figure-note">{f.figureNote}</span>
+            </p>
+            <p class="explain">{f.reveal}</p>
+            <Profile profile={f.profile} />
+            <p class="source">
+              <a href={f.source.url} data-track="callit_source" data-track-label={f.id}>
+                Read the research: {f.source.title}
+              </a>
+            </p>
+            <p class="next-wrap">
+              <button type="button" class="btn next">
+                {i + 1 < total ? 'Next claim' : 'See your readout'}
+              </button>
+            </p>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+
+  <div class="row tally-row">
+    <div class="l"></div>
+    <div class="r">
+      <p class="tally label" aria-live="polite"></p>
+      <p class="takeaway measure">
+        Your intuition might be right. But without measuring, you don't know. That's what DevAX is for.
+      </p>
+      <div class="readout" hidden tabindex="-1">
+        <h3 class="readout-score"></h3>
+        <p class="readout-text measure"></p>
+        <div class="actions">
+          <a class="btn btn-primary" href={url('/playbook/')} data-track="playbook_open" data-track-label="callit"
+            >Read the Playbook</a
+          >
+          <button type="button" class="btn share">Share your score</button>
+          <button type="button" class="btn again">Play again</button>
+        </div>
+        <p class="share-status note" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .intro {
+    margin-bottom: clamp(2rem, 5vw, 3.5rem);
+  }
+
+  .intro .l {
+    padding-top: 0.6rem;
+  }
+
+  .axis {
+    display: grid;
+    grid-template-columns: calc(var(--split) * 100%) 1fr;
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    margin-bottom: 1rem;
+  }
+
+  .axis-drag {
+    text-align: right;
+    padding-right: var(--off);
+  }
+
+  .axis-drag::before {
+    content: '\2190\00a0';
+  }
+
+  .axis-lift {
+    padding-left: var(--off);
+  }
+
+  .axis-lift::after {
+    content: '\00a0\2192';
+  }
+
+  .deck {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: calc(var(--split) * 100%) minmax(0, 1fr);
+    grid-auto-flow: row dense;
+    gap: 1.25rem 0;
+  }
+
+  .card.is-current,
+  :global(html:not(.js)) .card {
+    grid-column: 1 / -1;
+  }
+
+  .card {
+    --w: min(32rem, calc(var(--split) * 100% - var(--off) - 0.5rem));
+    position: relative;
+    z-index: 1;
+    width: var(--w);
+    margin-left: calc(var(--split) * 100%);
+    transform: translateX(-50%);
+    background: var(--paper);
+    border: var(--rule) solid var(--ink);
+    padding: 1.25rem 1.35rem 1.4rem;
+    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.15, 1);
+  }
+
+  /* While undecided, the card sits on the fence: the baseline shows through it. */
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    border-left: var(--rule) dashed color-mix(in srgb, var(--ink) 30%, transparent);
+    pointer-events: none;
+  }
+
+  .card.is-revealed::before {
+    display: none;
+  }
+
+  .card > * + * {
+    margin-top: 1rem;
+  }
+
+  .card-meta {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    background: var(--paper);
+  }
+
+  .claim {
+    position: relative;
+    font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.85rem);
+    line-height: 1.15;
+    background: var(--paper);
+  }
+
+  .choices {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    background: var(--paper);
+  }
+
+  .choices .btn {
+    padding: 0.65em 0.95em;
+  }
+
+  .reveal > * + * {
+    margin-top: 0.9rem;
+  }
+
+  /* Focus moves here after a keyboard action; a quieter ring than controls get shows where reading resumes. */
+  .claim:focus,
+  .reveal:focus,
+  .readout:focus {
+    outline: none;
+  }
+
+  .claim:focus-visible,
+  .reveal:focus-visible,
+  .readout:focus-visible {
+    outline: var(--rule) dashed color-mix(in srgb, var(--ink) 60%, transparent);
+    outline-offset: 0.4rem;
+  }
+
+  .verdict {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    align-items: baseline;
+  }
+
+  /* The bar's zero tick sits on the card edge closest to the page baseline. */
+  .bar {
+    position: relative;
+    height: 12px;
+  }
+
+  .bar::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: -4px;
+    bottom: -4px;
+    width: var(--rule);
+    background: var(--ink);
+  }
+
+  .bar-drag::before {
+    left: auto;
+    right: 0;
+  }
+
+  .bar span {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 62%;
+  }
+
+  .bar-drag span {
+    right: 0;
+    background: var(--hatch);
+    border: 1px solid var(--ink);
+  }
+
+  .bar-lift span {
+    left: 0;
+    background: var(--ink);
+  }
+
+  .bar-expensive-lift span {
+    left: 0;
+    background: linear-gradient(to right, var(--ink) 0 40%, transparent 40%), var(--hatch);
+    border: 1px solid var(--ink);
+  }
+
+  .figure-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.75rem;
+  }
+
+  .figure {
+    font-size: clamp(2.6rem, 1.6rem + 3vw, 4rem);
+  }
+
+  .figure-note {
+    font-weight: 600;
+  }
+
+  .explain {
+    max-width: 34rem;
+  }
+
+  .source {
+    font-size: 0.95rem;
+  }
+
+  /* With JS: one claim at a time, decided claims file to their side of the baseline. */
+  :global(.js) .card:not(.is-current):not(.is-filed) {
+    display: none;
+  }
+
+  :global(.js) .card:not(.is-revealed) .reveal {
+    display: none;
+  }
+
+  :global(.js) .card.is-revealed .choices {
+    display: none;
+  }
+
+  :global(html:not(.js)) .choices,
+  :global(html:not(.js)) .your-call,
+  :global(html:not(.js)) .next-wrap,
+  :global(html:not(.js)) .tally {
+    display: none;
+  }
+
+  .takeaway {
+    font-weight: 600;
+    font-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem);
+    line-height: 1.35;
+  }
+
+  :global(.js) [data-callit]:not(.has-played) .takeaway,
+  [data-callit].is-done .takeaway,
+  .card.is-filed .outcome {
+    display: none;
+  }
+
+  .card.is-current {
+    order: -1;
+  }
+
+  .card.is-revealed[data-side='drag'] {
+    transform: translateX(calc(-100% - var(--off)));
+  }
+
+  .card.is-revealed[data-side='lift'] {
+    transform: translateX(var(--off));
+  }
+
+  .card.is-filed {
+    border: 0;
+    background: none;
+    padding: 0;
+    transition: none;
+  }
+
+  .card.is-filed > :not(.claim):not(.reveal),
+  .card.is-filed .reveal > :global(:not(.figure-wrap):not(.verdict)) {
+    display: none;
+  }
+
+  .card.is-filed .claim {
+    font-size: 1.05rem;
+    font-weight: 600;
+    background: none;
+  }
+
+  .card.is-filed > * + *,
+  .card.is-filed .reveal > * + * {
+    margin-top: 0.25rem;
+  }
+
+  .card.is-filed .verdict {
+    font-size: 0.85rem;
+    font-family: var(--mono);
+    color: var(--ink-2);
+  }
+
+  .card.is-filed .figure {
+    font-size: 1.6rem;
+  }
+
+  .card.is-filed .figure-note {
+    font-weight: 400;
+    font-size: 0.9rem;
+    color: var(--ink-2);
+  }
+
+  .card.is-filed[data-side='drag'] {
+    grid-column: 1;
+    transform: none;
+    margin-left: 0;
+    width: auto;
+    padding-right: var(--off);
+    text-align: right;
+  }
+
+  .card.is-filed[data-side='drag'] .figure-wrap,
+  .card.is-filed[data-side='drag'] .verdict {
+    justify-content: flex-end;
+  }
+
+  .card.is-filed[data-side='lift'] {
+    grid-column: 2;
+    transform: none;
+    margin-left: 0;
+    width: auto;
+    padding-left: var(--off);
+  }
+
+  .card.is-filed[data-side='drag'] .figure {
+    background: var(--hatch);
+    background-size: 100% 0.2em;
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    padding-bottom: 0.3em;
+  }
+
+  .card[data-correct='false'] .guess {
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+  }
+
+  .tally-row {
+    margin-top: 2rem;
+  }
+
+  .readout > * + * {
+    margin-top: 1rem;
+  }
+
+  .readout-score {
+    font-size: clamp(1.9rem, 1.2rem + 2.4vw, 3.25rem);
+  }
+
+  /* Without room for both sides, claims stay in one column and the bar carries the verdict. */
+  @media (max-width: 68rem) {
+    .deck {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card,
+    .card.is-revealed[data-side='drag'],
+    .card.is-revealed[data-side='lift'],
+    .card.is-filed[data-side='drag'],
+    .card.is-filed[data-side='lift'] {
+      transform: none;
+      width: auto;
+      max-width: 40rem;
+      margin-left: calc(var(--split) * 100% + var(--off));
+      text-align: left;
+    }
+
+    .card::before {
+      display: none;
+    }
+
+    .card.is-filed[data-side='drag'] {
+      padding-right: 0;
+    }
+
+    .card.is-filed[data-side='drag'] .figure-wrap,
+    .card.is-filed[data-side='drag'] .verdict {
+      justify-content: flex-start;
+    }
+
+    .axis {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import { verdictLabel, type Verdict } from '../data/findings';
+
+  const root = document.querySelector<HTMLElement>('[data-callit]');
+  if (root) {
+    const cards = [...root.querySelectorAll<HTMLElement>('.card')];
+    const tally = root.querySelector<HTMLElement>('.tally')!;
+    const readout = root.querySelector<HTMLElement>('.readout')!;
+    const score = readout.querySelector<HTMLElement>('.readout-score')!;
+    const text = readout.querySelector<HTMLElement>('.readout-text')!;
+    const status = readout.querySelector<HTMLElement>('.share-status')!;
+    let index = 0;
+    let called = 0;
+    let played = 0;
+
+    const scrollBehavior = (): ScrollBehavior =>
+      matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
+    const render = () => {
+      cards.forEach((c, k) => c.classList.toggle('is-current', k === index && readout.hidden));
+      root.classList.toggle('has-played', played > 0);
+      root.classList.toggle('is-done', !readout.hidden);
+      tally.textContent = played ? `Called ${called} of ${played}. ${cards.length - played} to go.` : '';
+    };
+
+    const reset = () => {
+      index = called = played = 0;
+      readout.hidden = true;
+      status.textContent = '';
+      cards.forEach((c) => {
+        c.classList.remove('is-revealed', 'is-filed', 'is-current');
+        c.querySelectorAll('button').forEach((b) => (b.disabled = false));
+      });
+      render();
+    };
+
+    const message = (n: number, total: number) => {
+      if (n <= total / 2)
+        return 'Most people call these wrong. That\u2019s the point: every coding agent best practice is a guess until you measure it.';
+      if (n < total)
+        return `Better than most. You\u2019d still have shipped ${total - n} change${total - n === 1 ? '' : 's'} that didn\u2019t do what you thought.`;
+      return 'Every one. Now do it for your own technology, with your own tasks. The playbook shows how.';
+    };
+
+    root.addEventListener('click', (e) => {
+      const target = e.target as HTMLElement;
+      const guessBtn = target.closest<HTMLButtonElement>('[data-guess]');
+      if (guessBtn) {
+        const card = guessBtn.closest<HTMLElement>('.card')!;
+        const guess = guessBtn.dataset.guess as Verdict;
+        const correct = guess === card.dataset.verdict;
+        played++;
+        if (correct) called++;
+        card.querySelector('.guess')!.textContent = verdictLabel[guess];
+        card.querySelector('.outcome')!.textContent = correct ? 'Right.' : 'Not this time.';
+        card.classList.add('is-revealed');
+        card.dataset.correct = String(correct);
+        render();
+        card.querySelector<HTMLElement>('.reveal')!.focus({ preventScroll: true });
+        window.axTrack?.('callit_guess', { id: card.dataset.id!, guess, correct });
+        return;
+      }
+
+      if (target.closest('.next')) {
+        cards[index].classList.add('is-filed');
+        cards[index].classList.remove('is-current');
+        index++;
+        if (index < cards.length) {
+          render();
+          const claim = cards[index].querySelector<HTMLElement>('.claim')!;
+          claim.focus({ preventScroll: true });
+          cards[index].scrollIntoView({ block: 'nearest', behavior: scrollBehavior() });
+        } else {
+          readout.hidden = false;
+          root.classList.add('is-done');
+          tally.textContent = '';
+          score.textContent = `You called ${called} of ${cards.length}.`;
+          text.textContent = message(called, cards.length);
+          readout.focus({ preventScroll: true });
+          readout.scrollIntoView({ block: 'nearest', behavior: scrollBehavior() });
+          window.axTrack?.('callit_complete', { called, total: cards.length });
+        }
+        return;
+      }
+
+      if (target.closest('.again')) {
+        reset();
+        cards[0].querySelector<HTMLElement>('.claim')!.focus();
+        window.axTrack?.('callit_restart');
+        return;
+      }
+
+      if (target.closest('.share')) {
+        const shareText = `I called ${called} of ${cards.length} coding agent best practices. Every coding agent best practice is a guess until you measure it.`;
+        const shareUrl = new URL('#callit-title', location.href.split('#')[0]).toString();
+        window.axTrack?.('callit_share', { called });
+        if (navigator.share) {
+          navigator.share({ title: 'Call it', text: shareText, url: shareUrl }).catch(() => {});
+        } else {
+          navigator.clipboard
+            .writeText(`${shareText} ${shareUrl}`)
+            .then(() => (status.textContent = 'Copied to your clipboard.'))
+            .catch(() => (status.textContent = shareUrl));
+        }
+      }
+    });
+
+    reset();
+  }
+</script>

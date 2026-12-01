@@ -1,0 +1,97 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import InstallCommand from '../../components/InstallCommand.astro';
+import { chapters, PDF_URL, SKILL_INSTALL, SKILL_URL } from '../../lib/playbook';
+import { url } from '../../lib/url';
+
+const toc = chapters();
+const numbered = toc.filter((c) => /^\d+$/.test(c.number));
+const appendices = toc.filter((c) => !/^\d+$/.test(c.number));
+---
+
+<Base title="The AX Practitioner Playbook" description="Our method for finding out whether AI coding agents get your technology right when developers build with it, and for fixing the sources they rely on when they don't.">
+  <PageHead label="The method" title="The AX Practitioner Playbook.">
+    <p>
+      Our method for finding out whether coding agents get your technology right when developers build with it, and
+      for fixing the sources they rely on when they don't. Read it here, download it, or ask it questions from your
+      agent.
+    </p>
+    <div class="actions">
+      <a class="btn btn-primary" href={url(`/playbook/${toc[0].slug}/`)} data-track="playbook_start">Start reading</a>
+      <a class="btn" href={PDF_URL} data-track="playbook_pdf" data-track-label="playbook-index">Download the PDF</a>
+    </div>
+    <p>
+      <strong>Install the skill</strong> to ask the playbook from your agent. The <a
+        href={SKILL_URL}
+        data-track="playbook_skill"
+        data-track-label="playbook-index">AX Practitioner skill</a
+      > answers questions, walks you through the method, and reviews your eval against the checklist.
+    </p>
+    <InstallCommand
+      command={SKILL_INSTALL}
+      name="the AX Practitioner skill"
+      track="playbook_skill_install_copy"
+      trackLabel="playbook-index"
+    />
+  </PageHead>
+
+  <section class="row contents" aria-labelledby="contents-title">
+    <div class="l"><h2 id="contents-title" class="contents-title">Chapters</h2></div>
+    <div class="r">
+      <ol class="chapters">
+        {
+          numbered.map((c) => (
+            <li>
+              <span class="n">{c.number}</span>
+              <a href={url(`/playbook/${c.slug}/`)}>{c.title}</a>
+            </li>
+          ))
+        }
+      </ol>
+      {
+        appendices.length > 0 && (
+          <ol class="chapters appendices" aria-label="Appendices">
+            {appendices.map((c) => (
+              <li>
+                <span class="n">{c.number}</span>
+                <a href={url(`/playbook/${c.slug}/`)}>{c.title}</a>
+              </li>
+            ))}
+          </ol>
+        )
+      }
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contents {
+    padding-bottom: 3rem;
+  }
+
+  .contents-title {
+    font-size: 1.3rem;
+  }
+
+  .chapters {
+    list-style: none;
+    padding: 0;
+    font-size: 1.15rem;
+  }
+
+  .chapters li {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    padding-block: 0.45rem;
+  }
+
+  .chapters .n {
+    font-family: var(--mono);
+    color: var(--ink-2);
+  }
+
+  .appendices {
+    margin-top: 1.5rem;
+  }
+</style>
