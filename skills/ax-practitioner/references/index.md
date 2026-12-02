@@ -33,8 +33,8 @@ The commitments that make an AX evaluation trustworthy; why benchmarks (SWE-benc
 - Keep the evidence: trajectories, outputs, verdicts
 - What this gives you: defensible results ("wrong SDK in 4 of 5 runs because a docs page hardcodes an outdated version")
 
-**`ch03-the-eval-lifecycle.md`** (~180 words)
-The five-step process: design scenario → write criteria → choose profiles → run → generate & interpret readout. Short; good for "what are the steps?" questions.
+**`ch03-the-eval-lifecycle.md`** (~230 words)
+The five-step process: design scenario → write criteria → choose profiles → run → generate & interpret readout. Short; good for "what are the steps?" questions. Ends with a shortcut for seeing a run first: copy a ready-made example (scenario, criteria, profiles) from **Scope for Vally** and run it (5 to 15 minutes, a few dollars in GitHub Copilot requests).
 
 **`ch04-designing-scenarios.md`** (~570 words)
 - What makes a good scenario: realistic developer prompt, no eval instructions/hints; vague prompts are valid; "upgrade this project to the latest version"
@@ -59,9 +59,9 @@ The hardest part of the process.
 - Common profiles and what they test (table); "bare + one extension is enough" to start
 - When custom profiles matter: pick the majority audience profile; include commonly installed MCP servers; don't add profiles for coverage
 
-**`ch07-running-evals-and-generating-the-readout.md`** (~600 words)
-- Choosing an evaluation system: build vs. off-the-shelf vs. **Scope**; required capabilities (representative environment, reset workspace, repeated runs, deterministic checks + LLM judge, evidence retention)
-- Where Scope fits (open source, implements the playbook method)
+**`ch07-running-evals-and-generating-the-readout.md`** (~670 words)
+- Choosing an evaluation system: build vs. off-the-shelf vs. the open source tools from DevRel at Microsoft (**Scope for Vally** or **Scope**); required capabilities (representative environment, reset workspace, repeated runs, deterministic checks + LLM judge, evidence retention)
+- Where Scope fits: two open source tools implement the playbook. **Scope for Vally** (a plugin for the **Vally** eval platform) for a first eval, small teams, or checking results in CI: copy the closest example, swap in your scenario, criteria, and profiles from chapters 4 to 6. **Scope** for evaluations at scale across many scenarios, profiles, and technologies. What both do (grade runs against criteria and gates, compare profiles with a baseline on quality and cost, keep evidence); neither is required
 - Running the evaluation: ≥5 runs per scenario-profile; what to preserve per run
 - Generating the readout
 
@@ -99,7 +99,7 @@ Each pattern: what you see → why → what to fix.
 - If you need to contribute through public channels: issue contents, sanitizing evidence, focused PRs, private reporting
 - When the source can't change: temporary **bridge** skill/instructions; labeling, maintenance, retirement condition
 - Presenting the evidence: constructive, bounded, precise scope
-- Keep measuring: rerun cadence, same locked definition, new version when things change
+- Keep measuring: rerun cadence, same locked definition, automate with Scope or Scope for Vally in CI, new version when things change
 - Following up: verify fixes; revisit in 2–3 months
 
 ### Appendices
@@ -143,7 +143,8 @@ Complete SPFx upgrade evaluation ("Upgrade the project to 1.22.2", v1.21.1 start
 | Plan invalidation | ch10 (The agent has a plan…), appendix-b (Fix 2) |
 | Subrouting | ch10 (routing instructions) |
 | Bridge (temporary skill) | ch11 (When the source can't change) |
-| Scope (evaluation system) | ch07 (Where Scope fits), ch11 (Keep measuring) |
+| Scope (evaluation system, at scale) | ch07 (Choosing an evaluation system; Where Scope fits), ch11 (Keep measuring) |
+| Scope for Vally / Vally (first eval, small teams, CI) | ch03 (end of chapter), ch07 (Where Scope fits), ch11 (Keep measuring) |
 | Dev Proxy | appendix-b (Hypothesis-driven fixes) |
 | CLI for Microsoft 365 | ch01, appendix-b |
 | context7 | appendix-b (The profiles) |
@@ -158,7 +159,8 @@ Complete SPFx upgrade evaluation ("Upgrade the project to 1.22.2", v1.21.1 start
 | Writing or reviewing a prompt/scenario | ch04 | appendix-a (Scenario quality) |
 | Writing, fixing, or reviewing criteria | ch05 | appendix-a (Criteria sections) |
 | Which agents/models/extensions to test | ch06 | appendix-a (Profile selection) |
-| How many runs, tooling, evaluation systems, Scope | ch07 | ch02 (Run it more than once) |
+| How many runs, tooling, evaluation systems, Scope, Scope for Vally, Vally; which tool for a first eval vs. at scale; running evals in CI | ch07 | ch03 (quick-start example), ch11 (Keep measuring) |
+| Fastest way to try an eval / see a run before learning every step | ch03 | ch07 (Where Scope fits) |
 | Reading results, scores, cost, lift/drag | ch08 | ch02 |
 | Why the agent did something, debugging a failed run | ch09 | ch10 |
 | A specific symptom (ignores tool, wrong version, edits files instead of CLI, too many extensions) | ch10 | ch09 |
@@ -168,7 +170,8 @@ Complete SPFx upgrade evaluation ("Upgrade the project to 1.22.2", v1.21.1 start
 | Questions about "the evaluation / the example / the source" with no named topic; who did what; why a scenario was picked | appendix-b | ch01 (intro) |
 | Quick first check of how an agent handles my technology; what the traditional DevRel/product-team role was | ch01 | ch04 |
 | "Is my eval ready?" / review checklist | appendix-a | relevant chapter |
-| Anything not matching a row above (e.g., observability, pricing of specific models, vendor product features) | grep for key terms first | If no hits → "Not covered" block in SKILL.md |
+| A topic that may only appear in an external post (designing a skill, CLI design, sandboxes, API emulation, model choice, extension conflicts) | §5 Further reading catalog | the listed chapter's Further reading section |
+| Anything not matching a row above (e.g., observability, pricing of specific models, vendor product features) | grep with several synonyms, then §5 | Read the most plausible fragment in full; only then the "Not covered" block in SKILL.md |
 
 ## 4. Searching instead of reading
 
@@ -178,4 +181,33 @@ For narrow factual lookups (a number, a name, a quoted phrase), and to confirm t
 grep -n -i "<term>" references/playbook/*.md
 ```
 
-Useful patterns: `"at least 5"`, `"lift"`, `"drag"`, `"propensity"`, `"ATIF"`, `"Scope"`, `"Dev Proxy"`, `"JSON"`, `"deprecat"`, `"bridge"`, `"calibrat"`, `"skip"`, `"cost"`.
+Useful patterns: `"at least 5"`, `"lift"`, `"drag"`, `"propensity"`, `"ATIF"`, `"Scope"`, `"Vally"`, `"CI"`, `"Dev Proxy"`, `"JSON"`, `"deprecat"`, `"bridge"`, `"calibrat"`, `"skip"`, `"cost"`.
+
+---
+
+## 5. Further reading catalog
+
+Each chapter ends with a "Further reading" list of external blog posts, each with a one-line description. Some topics appear **only** there, for example how to design a skill, CLI argument design, eval sandboxes, emulating APIs, or choosing a cheaper model. Before declaring such a topic not covered, check this table, then open the chapter and read its Further reading section. Answer only from the title and the playbook's one-line description (see "Further reading" links in SKILL.md).
+
+| Fragment | Title | Routing keywords |
+|---|---|---|
+| ch01 | How to improve AI coding agent support for your SDK, API, or CLI | the agent stack, layers, what's fixed vs. what you control |
+| ch02 | What AI benchmarks are not telling you | leaderboards, benchmarks, starting a small eval |
+| ch02 | How to measure AI agent extension effectiveness | judging an extension, lift, drag, cost |
+| ch04 | Models don't have preferences, they have context | "the model prefers X", bare chat prompts, propensity tests |
+| ch05 | Building AX evals that actually work | criterion anatomy, skip conditions, judge calibration |
+| ch06 | When the model has never seen your code | proprietary/internal technology, baseline with no prior knowledge |
+| ch06 | Your work might not need the smartest model | choosing a model, quality bar, cheapest model that passes |
+| ch07 | The hidden variables in your agent eval | OS, file paths, user identity, tooling differences between machines |
+| ch07 | Your AI coding agent evaluation is only as good as its sandbox | sandbox definition, correct answer that invalidates the measurement |
+| ch07 | How to test agent skills without hitting real APIs | API emulation, avoiding production endpoints |
+| ch08 | Not all model upgrades are upgrades | model upgrades, token price vs. total cost, upgrade as hypothesis |
+| ch09 | How AI coding agents actually use your technology | prompt-to-code walkthrough, map for reading trajectories |
+| ch10 | Stop overloading your skills | designing/writing a skill, what to put in it, baseline first |
+| ch10 | Your agent already has a plan | plan invalidation |
+| ch10 | How to diagnose conflicts between AI agent extensions | extension conflicts, vocabulary collisions, context competition |
+| ch10 | Stop skillmaxxing, save your tokens | many installed skills, token cost before the first prompt |
+| ch10 | Don't rewrite your CLI for agents | CLI design for agents, flat arguments vs. JSON payload |
+| ch10 | Why AI coding agents keep using deprecated CLIs and SDKs | retired tools, training data gravity |
+| ch10 | Your agent just scaffolded a project from 2020 | `npx`, Node version managers, pinning versions |
+| ch11 | How to test agent experience changes without shipping them | emulating a change before a PR, why hypotheses fail |

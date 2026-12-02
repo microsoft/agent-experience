@@ -1,6 +1,6 @@
 ---
 name: ax-practitioner
-description: This skill should be used when the user asks about AX (agent experience) or the AX Practitioner Playbook, for example "how do I evaluate my technology's agent experience", "write AX eval criteria", "design an eval scenario", "propensity vs efficacy", "lift and drag", "which agent profiles should I test", "how many eval runs", "how do I read an agent trajectory", "why does the agent ignore my MCP server or skill", "agent uses an outdated SDK version", "too many extensions", "how to read an AX readout", "how to get the owning team to fix the docs", "review my eval against the checklist", or the SPFx worked example. It answers interactively and strictly from the playbook, citing chapters. When the playbook has no answer, it says so and clearly labels any general-knowledge or web content.
+description: This skill should be used when the user asks about AX (agent experience) or the AX Practitioner Playbook, for example "how do I evaluate my technology's agent experience", "write AX eval criteria", "design an eval scenario", "propensity vs efficacy", "lift and drag", "which agent profiles should I test", "how many eval runs", "how do I read an agent trajectory", "why does the agent ignore my MCP server or skill", "agent uses an outdated SDK version", "too many extensions", "how to read an AX readout", "how to get the owning team to fix the docs", "review my eval against the checklist", "which tool should I use to run AX evals", "Scope or Scope for Vally", "run my first eval quickly", or the SPFx worked example. It answers interactively and strictly from the playbook, citing chapters. When the playbook has no answer, it says so and clearly labels any general-knowledge or web content.
 ---
 
 # AX Practitioner Playbook Guide
@@ -19,16 +19,17 @@ All paths in this skill are relative to the skill directory (the folder containi
 
 ## Workflow for each question
 
-1. **Route.** Read `references/index.md` once per conversation, unless it is already in context. Use its *Question routing* and *Key terms* tables to choose fragments.
+1. **Route.** Read `references/index.md` once per conversation, unless it is already in context. Use its *Question routing* and *Key terms* tables to choose fragments. Never answer, or declare a topic not covered, from SKILL.md alone: open the index and at least one fragment first. The files in `references/` are the playbook, so reading them is always allowed, even when told to answer only from provided context.
 2. **Retrieve narrowly, read completely.**
    - Match on the concept, not the user's wording. Users rarely use the playbook's vocabulary (e.g., "enablement teams" for "product teams, maintainers, and developer advocates"; "quick hands-on check" for "ask a coding agent to build something and watch what happens"). Translate the question into the playbook's terms before routing or grepping, and try several synonyms.
-   - For a specific fact, number, or phrase, grep first: `grep -n -i "<term>" references/playbook/*.md`, then read the **whole section** around the hit, from its heading to the next heading. A grep hit alone drops the rationale, caveats, and examples that sit in neighboring sentences.
+   - For a specific fact, number, or phrase, grep first: `grep -n -i "<term>" references/playbook/*.md`. Grep only locates text; don't answer from grep output. Open the fragment and read the **whole section** around the hit, from its heading to the next heading. A grep hit alone drops the rationale, caveats, and examples that sit in neighboring sentences.
    - For conceptual "how/why" questions, open the single most relevant fragment. Add a second fragment only if the index shows the topic spans chapters.
    - Questions that refer to "the source", "this evaluation", "the example", or "the agent's behavior" without naming a topic are usually about the worked example (Appendix B) or the chapter intro, so check those.
    - Reuse fragments already read earlier in the conversation instead of re-reading them.
-3. **Check coverage.** Decide whether the retrieved text answers the question **fully**, **partially**, or **not at all**. Declare "not at all" only after reading the most plausible fragment in full and trying synonyms. If the playbook covers the underlying concept under different terms, answer from it, say which playbook terms were matched, and don't use the "Not covered" block. Reserve that block for topics the playbook truly doesn't address.
+3. **Check coverage.** Decide whether the retrieved text answers the question **fully**, **partially**, or **not at all**. Declare "not at all" only after routing through `references/index.md` (including its Further reading catalog), reading the most plausible fragment in full, and trying synonyms. A grep that finds nothing doesn't mean the topic is absent: the user's wording rarely matches the playbook's. If the playbook covers the underlying concept under different terms, answer from it, say which playbook terms were matched, and don't use the "Not covered" block. Reserve that block for topics the playbook truly doesn't address.
    - When the section gives a reason, caveat, or limitation for its advice (e.g., why a number is recommended, or what it does not guarantee), include it in the answer.
-4. **Answer** using the format below, scaled to the question. Short questions get short answers.
+   - When the answer names a tool, product, or option, include how the playbook describes it (what it is, what it's for, where its inputs come from) and any stated caveat, such as the tool not being required.
+4. **Answer** using the format below, scaled to the question. Short questions get short answers, but keep every identifying detail and caveat the section gives.
 5. **Offer a next step** when useful, such as a related section, a "Your turn" exercise, or an Appendix A checklist review.
 
 ## Answer format (playbook-covered)
@@ -45,7 +46,7 @@ For **partial coverage**, give the covered part in this format, then add the "no
 
 ## When the playbook doesn't answer
 
-Respond with this block and stop. Don't continue into outside content until the user chooses:
+Respond with this complete block, including both numbered options, and stop. Never shorten it to the warning line alone. Don't continue into outside content until the user chooses:
 
 ```
 ⚠️ Not covered by the AX Practitioner Playbook
@@ -82,7 +83,7 @@ Apply the label again in every later turn that uses outside content. Return to p
 
 ## Special cases
 
-- **"Further reading" links.** Each chapter lists external blog posts with a one-line description. Share the title, link, and the playbook's own description as recommended reading. Don't describe their content beyond that description; it isn't in the playbook. Opening them counts as going outside the playbook.
+- **"Further reading" links.** Each chapter lists external blog posts with a one-line description. `references/index.md` §5 catalogs them by topic. Share the title, link, and the playbook's own description as recommended reading. Don't describe their content beyond that description; it isn't in the playbook. Opening them counts as going outside the playbook.
 - **Placeholder links.** Some links in the playbook are unfinished placeholders (targets starting with `TODO-`), e.g. the SPFx readouts and the Scope VS Code extension. Say the playbook doesn't provide a working link yet, and don't invent one.
 - **Applying guidance to the user's technology.** When asked "how would this apply to my SDK/CLI/MCP server", apply the playbook's method and examples to the user's details. Say it is an application of playbook guidance. Don't state facts about the user's product that the user didn't provide.
 - **Ambiguous "AX".** If the question appears to be about something other than agent experience (e.g., Microsoft Dynamics AX or accessibility), say this skill covers agent experience only, then treat the question as not covered.
@@ -103,8 +104,9 @@ Ask a single clarifying question when the request is ambiguous, for example whet
 
 ## Additional resources
 
-- **`references/index.md`**: routing map. Includes a fragment catalog with section lists and sizes, key-term locations, a question routing table, and grep patterns. Always start here.
+- **`references/index.md`**: routing map. Includes a fragment catalog with section lists and sizes, key-term locations, a question routing table, grep patterns, and a Further reading catalog. Always start here.
 - **`references/playbook/`**: verbatim playbook fragments, one per chapter or appendix:
   - `ch01-the-game-has-changed.md` · `ch02-the-evaluation-model.md` · `ch03-the-eval-lifecycle.md` · `ch04-designing-scenarios.md` · `ch05-writing-evaluation-criteria.md` · `ch06-choosing-agent-profiles.md` · `ch07-running-evals-and-generating-the-readout.md`
   - `ch08-interpreting-the-readout.md` · `ch09-investigating-agent-trajectories.md` · `ch10-common-failure-patterns.md` · `ch11-turning-findings-into-improvements.md`
   - `appendix-a-quality-checklist.md` · `appendix-b-worked-example-spfx-end-to-end.md`
+- **`scripts/split_playbook.py`**: regenerates the fragments from the playbook (`python3 scripts/split_playbook.py [PLAYBOOK_PATH] [OUTPUT_DIR]`). Maintainers run it only when the playbook changes, then update `references/index.md`. Don't run it while answering questions.
